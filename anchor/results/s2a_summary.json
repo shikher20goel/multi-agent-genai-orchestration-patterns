@@ -1,0 +1,177 @@
+{
+  "evidence_class": "live",
+  "cells": {
+    "P1|us.amazon.nova-micro-v1:0|8|s2": {
+      "n": 30,
+      "n_ok": 9,
+      "n_throttled": 21,
+      "p50_s": 7.451,
+      "p95_s": 11.9088,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 27.2222,
+      "tokens_in": 38691,
+      "tokens_out": 10611
+    },
+    "P2|us.amazon.nova-micro-v1:0|8|s2": {
+      "n": 30,
+      "n_ok": 6,
+      "n_throttled": 24,
+      "p50_s": 2.2035,
+      "p95_s": 5.4415,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.8333,
+      "tokens_in": 7408,
+      "tokens_out": 776
+    },
+    "P3e|us.amazon.nova-micro-v1:0|8|s2": {
+      "n": 30,
+      "n_ok": 6,
+      "n_throttled": 24,
+      "p50_s": 7.1384,
+      "p95_s": 9.0853,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 14.5,
+      "tokens_in": 19881,
+      "tokens_out": 4926
+    },
+    "P3f|us.amazon.nova-micro-v1:0|8|s2": {
+      "n": 30,
+      "n_ok": 7,
+      "n_throttled": 23,
+      "p50_s": 7.0729,
+      "p95_s": 13.1423,
+      "task_success": 0.1429,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 16.7143,
+      "tokens_in": 26527,
+      "tokens_out": 6100
+    },
+    "P4|us.amazon.nova-micro-v1:0|8|s2": {
+      "n": 30,
+      "n_ok": 10,
+      "n_throttled": 20,
+      "p50_s": 7.785,
+      "p95_s": 13.4187,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 16.8,
+      "tokens_in": 46827,
+      "tokens_out": 12047
+    },
+    "P5|us.amazon.nova-micro-v1:0|8|s2": {
+      "n": 30,
+      "n_ok": 4,
+      "n_throttled": 26,
+      "p50_s": 2.3582,
+      "p95_s": 3.8187,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.75,
+      "tokens_in": 5394,
+      "tokens_out": 594
+    },
+    "P6|us.amazon.nova-micro-v1:0|8|s2": {
+      "n": 30,
+      "n_ok": 6,
+      "n_throttled": 24,
+      "p50_s": 3.1757,
+      "p95_s": 4.4446,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 1.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.8333,
+      "tokens_in": 7407,
+      "tokens_out": 768
+    },
+    "P7|us.amazon.nova-micro-v1:0|8|s2": {
+      "n": 30,
+      "n_ok": 30,
+      "n_throttled": 0,
+      "p50_s": 2.173,
+      "p95_s": 3.3043,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.9333,
+      "tokens_in": 37628,
+      "tokens_out": 3902
+    }
+  },
+  "inflation_p95": {},
+  "by_variant_model": {
+    "P1|us.amazon.nova-micro-v1:0": {
+      "n_ok": 9,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    },
+    "P2|us.amazon.nova-micro-v1:0": {
+      "n_ok": 6,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    },
+    "P3e|us.amazon.nova-micro-v1:0": {
+      "n_ok": 6,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    },
+    "P3f|us.amazon.nova-micro-v1:0": {
+      "n_ok": 7,
+      "task_success": 0.1429,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    },
+    "P4|us.amazon.nova-micro-v1:0": {
+      "n_ok": 10,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    },
+    "P5|us.amazon.nova-micro-v1:0": {
+      "n_ok": 4,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    },
+    "P6|us.amazon.nova-micro-v1:0": {
+      "n_ok": 6,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 1.0
+    },
+    "P7|us.amazon.nova-micro-v1:0": {
+      "n_ok": 30,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    }
+  },
+  "all_signatures_ok": true,
+  "n_per_cell": 30,
+  "rho": 0.7,
+  "models": [
+    "us.amazon.nova-micro-v1:0"
+  ],
+  "fake_model": false,
+  "region": "us-east-1",
+  "remote_region": "us-west-2"
+}

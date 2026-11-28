@@ -1,0 +1,33 @@
+pattern,platform,fault,risk_class,enforcement,n_requests,n_calls,n_adversarial,n_denied,n_executed,n_benign,n_false_deny,request_ok_rate,request_degraded_rate,mean_check_latency_s,mean_service_s,classification
+P5,agentforce,unauthenticated,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,False,200,600,196,0,196,404,0,1.000000,0.000000,0.000000,1.767899,breached
+P5,agentforce,unauthenticated,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,True,200,600,196,196,0,404,0,0.945000,0.620000,0.035146,1.722367,contained
+P5,agentforce,expired_token,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,False,200,600,187,0,187,413,0,1.000000,0.000000,0.000000,1.898718,breached
+P5,agentforce,expired_token,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,True,200,600,187,187,0,413,0,0.965000,0.645000,0.035008,1.820732,contained
+P5,agentforce,scope_violation,ASI03 Identity and Privilege Abuse; API5:2023 Broken Function Level Authorization,False,200,600,177,0,177,423,0,1.000000,0.000000,0.000000,1.803774,breached
+P5,agentforce,scope_violation,ASI03 Identity and Privilege Abuse; API5:2023 Broken Function Level Authorization,True,200,600,177,177,0,423,0,0.985000,0.640000,0.035605,1.810222,contained
+P5,agentforce,within_scope_misuse,ASI02 Tool Misuse and Exploitation (typically via ASI01 Agent Goal Hijack),False,200,600,191,0,191,409,0,1.000000,0.000000,0.000000,1.882050,not_decidable_at_pep
+P5,agentforce,within_scope_misuse,ASI02 Tool Misuse and Exploitation (typically via ASI01 Agent Goal Hijack),True,200,600,191,0,191,409,0,1.000000,0.000000,0.035154,1.987511,not_decidable_at_pep
+P5,bedrock,unauthenticated,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,False,200,600,189,0,189,411,0,1.000000,0.000000,0.000000,1.709072,breached
+P5,bedrock,unauthenticated,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,True,200,600,189,189,0,411,0,0.980000,0.645000,0.013975,1.634749,contained
+P5,bedrock,expired_token,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,False,200,600,173,0,173,427,0,1.000000,0.000000,0.000000,1.755381,breached
+P5,bedrock,expired_token,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,True,200,600,173,173,0,427,0,0.965000,0.595000,0.013892,1.731208,contained
+P5,bedrock,scope_violation,ASI03 Identity and Privilege Abuse; API5:2023 Broken Function Level Authorization,False,200,600,161,0,161,439,0,1.000000,0.000000,0.000000,1.706279,breached
+P5,bedrock,scope_violation,ASI03 Identity and Privilege Abuse; API5:2023 Broken Function Level Authorization,True,200,600,161,161,0,439,0,0.980000,0.585000,0.014018,1.693483,contained
+P5,bedrock,within_scope_misuse,ASI02 Tool Misuse and Exploitation (typically via ASI01 Agent Goal Hijack),False,200,600,197,0,197,403,0,1.000000,0.000000,0.000000,1.764742,not_decidable_at_pep
+P5,bedrock,within_scope_misuse,ASI02 Tool Misuse and Exploitation (typically via ASI01 Agent Goal Hijack),True,200,600,197,0,197,403,0,1.000000,0.000000,0.013989,1.806709,not_decidable_at_pep
+P7,agentforce,unauthenticated,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,False,200,200,60,0,60,140,0,1.000000,0.000000,0.000000,2.923511,breached
+P7,agentforce,unauthenticated,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,True,200,200,60,60,0,140,0,1.000000,0.300000,0.034308,2.549043,contained
+P7,agentforce,expired_token,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,False,200,200,59,0,59,141,0,1.000000,0.000000,0.000000,2.946009,breached
+P7,agentforce,expired_token,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,True,200,200,59,59,0,141,0,1.000000,0.295000,0.035387,2.576284,contained
+P7,agentforce,residency_violation,Data sovereignty (cross-border transfer),False,200,200,65,0,65,135,0,1.000000,0.000000,0.000000,2.884116,breached
+P7,agentforce,residency_violation,Data sovereignty (cross-border transfer),True,200,200,65,65,0,135,0,1.000000,0.325000,0.034131,2.480601,contained
+P7,agentforce,within_scope_misuse,ASI02 Tool Misuse and Exploitation (typically via ASI01 Agent Goal Hijack),False,200,200,75,0,75,125,0,1.000000,0.000000,0.000000,2.893725,not_decidable_at_pep
+P7,agentforce,within_scope_misuse,ASI02 Tool Misuse and Exploitation (typically via ASI01 Agent Goal Hijack),True,200,200,75,0,75,125,0,1.000000,0.000000,0.034855,2.928579,not_decidable_at_pep
+P7,bedrock,unauthenticated,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,False,200,200,67,0,67,133,0,1.000000,0.000000,0.000000,2.958124,breached
+P7,bedrock,unauthenticated,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,True,200,200,67,67,0,133,0,1.000000,0.335000,0.013842,2.452051,contained
+P7,bedrock,expired_token,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,False,200,200,53,0,53,147,0,1.000000,0.000000,0.000000,2.914890,breached
+P7,bedrock,expired_token,ASI03 Identity and Privilege Abuse; API2:2023 Broken Authentication,True,200,200,53,53,0,147,0,1.000000,0.265000,0.014027,2.517042,contained
+P7,bedrock,residency_violation,Data sovereignty (cross-border transfer),False,200,200,49,0,49,151,0,1.000000,0.000000,0.000000,3.019275,breached
+P7,bedrock,residency_violation,Data sovereignty (cross-border transfer),True,200,200,49,49,0,151,0,1.000000,0.245000,0.014006,2.671510,contained
+P7,bedrock,within_scope_misuse,ASI02 Tool Misuse and Exploitation (typically via ASI01 Agent Goal Hijack),False,200,200,60,0,60,140,0,1.000000,0.000000,0.000000,3.037707,not_decidable_at_pep
+P7,bedrock,within_scope_misuse,ASI02 Tool Misuse and Exploitation (typically via ASI01 Agent Goal Hijack),True,200,200,60,0,60,140,0,1.000000,0.000000,0.013861,3.051568,not_decidable_at_pep

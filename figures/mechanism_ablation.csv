@@ -1,0 +1,15 @@
+parameter,value,platform,metric,result
+patterns.p3.consumer_scale,1.0,agentforce,P3 S3/S1 p99 inflation,1.444
+patterns.p3.consumer_scale,1.0,bedrock,P3 S3/S1 p99 inflation,2.257
+patterns.p3.consumer_scale,2.0,agentforce,P3 S3/S1 p99 inflation,1.067
+patterns.p3.consumer_scale,2.0,bedrock,P3 S3/S1 p99 inflation,1.119
+patterns.p3.consumer_scale,4.0,agentforce,P3 S3/S1 p99 inflation,1.033
+patterns.p3.consumer_scale,4.0,bedrock,P3 S3/S1 p99 inflation,1.046
+patterns.p3.consumer_scale,8.0,agentforce,P3 S3/S1 p99 inflation,1.033
+patterns.p3.consumer_scale,8.0,bedrock,P3 S3/S1 p99 inflation,1.046
+patterns.p4.contention_per_writer_s,0.0,agentforce,P4 S3 p99 ms,22104.6
+patterns.p4.contention_per_writer_s,0.0,bedrock,P4 S3 p99 ms,18793.5
+patterns.p4.contention_per_writer_s,0.1,agentforce,P4 S3 p99 ms,28288.8
+patterns.p4.contention_per_writer_s,0.1,bedrock,P4 S3 p99 ms,25886.0
+patterns.p4.contention_per_writer_s,0.2,agentforce,P4 S3 p99 ms,38290.6
+patterns.p4.contention_per_writer_s,0.2,bedrock,P4 S3 p99 ms,37144.1

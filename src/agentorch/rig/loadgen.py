@@ -27,8 +27,8 @@ sleeps).
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable
 
 import numpy as np
 
@@ -250,7 +250,8 @@ def probe_service_rate(pattern_id: PatternId, platform: Platform,
 def run_condition(pattern_id: PatternId, platform: Platform, scenario: ScenarioId,
                   n: int, cfg: Config, sink: TelemetrySink,
                   mode: Mode = Mode.BASELINE,
-                  ctx: "object | None" = None
+                  ctx: object | None = None,
+                  arrivals_fn: Callable[[int, float], np.ndarray] | None = None
                   ) -> tuple[RunStats, ConditionLoadReport]:
     """Run one condition below measured saturation (task 102).
 
@@ -260,6 +261,12 @@ def run_condition(pattern_id: PatternId, platform: Platform, scenario: ScenarioI
 
     Returns (run stats, per-condition load report for the manifest).
     Task 103: the condition's full name seeds independent RNG streams.
+
+    ``arrivals_fn(n, rate_rps)`` (default None) substitutes an externally
+    supplied arrival schedule, e.g. a replayed public trace rescaled to
+    the same time-averaged offered rate (``rig.tracereplay``). It is
+    consulted AFTER the probe and the seeded draws below, so leaving it
+    unset reproduces the seeded study bit-identically.
     """
     from agentorch.clients.context import CallContext
     from agentorch.patterns.registry import build
@@ -295,6 +302,10 @@ def run_condition(pattern_id: PatternId, platform: Platform, scenario: ScenarioI
         arrivals = bursty_arrivals(n, base, rng, burst_factor=bf,
                                    burst_fraction=frac,
                                    cycle_s=float(s3.get("burst_cycle_s", 60.0)))
+    if arrivals_fn is not None:
+        arrivals = np.asarray(arrivals_fn(n, rate), dtype=float)
+        if arrivals.shape != (n,) or np.any(np.diff(arrivals) < 0):
+            raise ValueError("arrivals_fn must return n non-decreasing times")
     stats = run_open_loop(pattern, items, rate_rps=rate, concurrency=eff_c,
                           sink=sink, rng=rng, mode=mode, arrivals=arrivals)
     report = ConditionLoadReport(

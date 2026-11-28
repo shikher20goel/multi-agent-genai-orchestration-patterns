@@ -1,0 +1,30 @@
+{
+  "evidence_class": "live",
+  "expected": {
+    "valid": "admitted",
+    "unauthorized": "refused"
+  },
+  "identity_confirmed_by_sts": true,
+  "iam_user_deleted": true,
+  "classes": {
+    "valid": {
+      "n": 30,
+      "admitted": 30,
+      "refused": 0,
+      "http_statuses": [
+        200
+      ],
+      "agrees_with_expectation": true
+    },
+    "unauthorized": {
+      "n": 30,
+      "admitted": 0,
+      "refused": 30,
+      "http_statuses": [
+        403
+      ],
+      "agrees_with_expectation": true
+    }
+  },
+  "all_agree": true
+}

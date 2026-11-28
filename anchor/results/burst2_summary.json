@@ -1,0 +1,123 @@
+{
+  "evidence_class": "live",
+  "cells": {
+    "P1|us.amazon.nova-micro-v1:0|1|s1": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 1.7875,
+      "p95_s": 4.2113,
+      "task_success": 0.1667,
+      "grounding": 0.1778,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.0,
+      "tokens_in": 71345,
+      "tokens_out": 19725
+    },
+    "P1|us.amazon.nova-micro-v1:0|1|s3": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 3.2389,
+      "p95_s": 11.2298,
+      "task_success": 0.1444,
+      "grounding": 0.1444,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.0,
+      "tokens_in": 71156,
+      "tokens_out": 19542
+    },
+    "P3e|us.amazon.nova-micro-v1:0|1|s1": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 1.3175,
+      "p95_s": 1.5741,
+      "task_success": 0.8222,
+      "grounding": 0.8111,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 61155,
+      "tokens_out": 13785
+    },
+    "P3e|us.amazon.nova-micro-v1:0|1|s3": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 1.3447,
+      "p95_s": 1.638,
+      "task_success": 0.7667,
+      "grounding": 0.7889,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 60943,
+      "tokens_out": 13755
+    },
+    "P3f|us.amazon.nova-micro-v1:0|1|s1": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 2.8143,
+      "p95_s": 5.5915,
+      "task_success": 0.7889,
+      "grounding": 0.8111,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 61300,
+      "tokens_out": 14352
+    },
+    "P3f|us.amazon.nova-micro-v1:0|1|s3": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 7.3073,
+      "p95_s": 16.1984,
+      "task_success": 0.7667,
+      "grounding": 0.7889,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 61304,
+      "tokens_out": 14494
+    }
+  },
+  "inflation_p95": {
+    "P1|us.amazon.nova-micro-v1:0|1": 2.667,
+    "P3e|us.amazon.nova-micro-v1:0|1": 1.041,
+    "P3f|us.amazon.nova-micro-v1:0|1": 2.897
+  },
+  "by_variant_model": {
+    "P1|us.amazon.nova-micro-v1:0": {
+      "n_ok": 180,
+      "task_success": 0.1556,
+      "grounding": 0.1611,
+      "escalation_rate": 0.0
+    },
+    "P3e|us.amazon.nova-micro-v1:0": {
+      "n_ok": 180,
+      "task_success": 0.7944,
+      "grounding": 0.8,
+      "escalation_rate": 0.0
+    },
+    "P3f|us.amazon.nova-micro-v1:0": {
+      "n_ok": 180,
+      "task_success": 0.7778,
+      "grounding": 0.8,
+      "escalation_rate": 0.0
+    }
+  },
+  "all_signatures_ok": true,
+  "n_per_cell": 90,
+  "rho": 0.7,
+  "models": [
+    "us.amazon.nova-micro-v1:0"
+  ],
+  "fake_model": false,
+  "region": "us-east-1",
+  "remote_region": "us-west-2"
+}

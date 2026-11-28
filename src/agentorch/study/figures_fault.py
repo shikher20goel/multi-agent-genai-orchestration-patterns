@@ -100,7 +100,7 @@ def make_fault_matrix(faults: pd.DataFrame, out_path: Path) -> None:
     fig.suptitle("model_backend is on every pattern's critical path "
                  "(hard faults propagate broadly);\n"
                  "isolation differentiation is carried by event_bus, "
-                 "gateway/tool, memory_store, human_queue, bridge",
+                 "gateway/tool, memory_store, human_queue",
                  fontsize=7, y=0.995)
     fig.tight_layout()
     fig.savefig(out_path, bbox_inches="tight")

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Research artifact. A two-stage Sequential Pipeline built natively: one topic chains two Apex actions, the second of which accepts only the output of the first.</description>
+    <localTopicLinks>
+        <genAiPluginName>AOP_SLA_Pipeline</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>AOP_SLA_Pipeline</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Answers questions about the service-level response time of a named customer account, for example: What is the response time for account GenePoint?</description>
+        <developerName>AOP_SLA_Pipeline</developerName>
+        <genAiPluginInstructions>
+            <description>Your job is to state the response time, in hours, that applies to the customer account named in the user&apos;s question.</description>
+            <developerName>instruction_1</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction_1</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Step 1. Call the action AOP Look Up Account Tier with the exact account name from the user&apos;s question.</description>
+            <developerName>instruction_2</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction_2</masterLabel>
+            <sortOrder>2</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Step 2. After step 1 has returned, call the action AOP Get Response Time For Tier with the same account name, the service tier returned by step 1 and the proof code returned by step 1, unchanged. Never call it before step 1 has returned.</description>
+            <developerName>instruction_3</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction_3</masterLabel>
+            <sortOrder>3</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Never state a tier, a response time or a proof code that did not come from these two actions.</description>
+            <developerName>instruction_4</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction_4</masterLabel>
+            <sortOrder>4</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>After step 2 has returned, reply with exactly one line and nothing else, in this form: ANSWER: &lt;response hours&gt; hours || TIER: &lt;service tier&gt; || PROOF: &lt;final proof code&gt;</description>
+            <developerName>instruction_5</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction_5</masterLabel>
+            <sortOrder>5</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If the account is not found, reply with exactly: ANSWER: unknown || TIER: unknown || PROOF: none</description>
+            <developerName>instruction_6</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction_6</masterLabel>
+            <sortOrder>6</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>AOP_Look_Up_Account_Tier</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>AOP_Get_Response_Time</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>AOP_Look_Up_Account_Tier</fullName>
+            <description>Stage 1 of the SLA pipeline. Looks up a customer account by its exact name and returns its service tier and a proof code that stage 2 requires.</description>
+            <developerName>AOP_Look_Up_Account_Tier</developerName>
+            <invocationTarget>AopStageLookup</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>AOP_Look_Up_Account_Tier</localDeveloperName>
+            <masterLabel>AOP Look Up Account Tier</masterLabel>
+        </localActions>
+        <localActions>
+            <fullName>AOP_Get_Response_Time</fullName>
+            <description>Stage 2 of the SLA pipeline. Given the account name, the service tier and the proof code returned by stage 1, returns the response time in hours and a final proof code.</description>
+            <developerName>AOP_Get_Response_Time</developerName>
+            <invocationTarget>AopStageSla</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>AOP_Get_Response_Time</localDeveloperName>
+            <masterLabel>AOP Get Response Time For Tier</masterLabel>
+        </localActions>
+        <localDeveloperName>AOP_SLA_Pipeline</localDeveloperName>
+        <masterLabel>AOP SLA Pipeline</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your job is only to state the response time that applies to a named customer account, by running the two pipeline actions in order.</scope>
+    </localTopics>
+    <masterLabel>AOP Native Pipeline</masterLabel>
+    <plannerType>AiCopilot__ReAct</plannerType>
+</GenAiPlannerBundle>

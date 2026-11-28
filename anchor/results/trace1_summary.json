@@ -1,0 +1,161 @@
+{
+  "evidence_class": "live",
+  "cells": {
+    "P1|us.amazon.nova-micro-v1:0|1|s1": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 1.979,
+      "p95_s": 3.7886,
+      "task_success": 0.2556,
+      "grounding": 0.2778,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.0,
+      "tokens_in": 70889,
+      "tokens_out": 19163
+    },
+    "P1|us.amazon.nova-micro-v1:0|1|w2": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 1.6195,
+      "p95_s": 2.7218,
+      "task_success": 0.1889,
+      "grounding": 0.2,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.0,
+      "tokens_in": 71858,
+      "tokens_out": 20068
+    },
+    "P1|us.amazon.nova-micro-v1:0|1|w4": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 5.8598,
+      "p95_s": 21.2503,
+      "task_success": 0.2444,
+      "grounding": 0.2556,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.0,
+      "tokens_in": 70822,
+      "tokens_out": 19095
+    },
+    "P3e|us.amazon.nova-micro-v1:0|1|s1": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 1.46,
+      "p95_s": 1.7213,
+      "task_success": 0.7111,
+      "grounding": 0.7222,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 61074,
+      "tokens_out": 13941
+    },
+    "P3e|us.amazon.nova-micro-v1:0|1|w2": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 1.4415,
+      "p95_s": 1.7006,
+      "task_success": 0.6889,
+      "grounding": 0.7111,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 61249,
+      "tokens_out": 14419
+    },
+    "P3e|us.amazon.nova-micro-v1:0|1|w4": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 2.5523,
+      "p95_s": 5.0788,
+      "task_success": 0.7444,
+      "grounding": 0.7444,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 61128,
+      "tokens_out": 14333
+    },
+    "P3f|us.amazon.nova-micro-v1:0|1|s1": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 3.0512,
+      "p95_s": 5.5878,
+      "task_success": 0.7333,
+      "grounding": 0.7333,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 61126,
+      "tokens_out": 14111
+    },
+    "P3f|us.amazon.nova-micro-v1:0|1|w2": {
+      "n": 90,
+      "n_ok": 89,
+      "n_throttled": 0,
+      "p50_s": 1.9211,
+      "p95_s": 3.1336,
+      "task_success": 0.7528,
+      "grounding": 0.7753,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 60530,
+      "tokens_out": 13938
+    },
+    "P3f|us.amazon.nova-micro-v1:0|1|w4": {
+      "n": 90,
+      "n_ok": 90,
+      "n_throttled": 0,
+      "p50_s": 12.712,
+      "p95_s": 23.9686,
+      "task_success": 0.6889,
+      "grounding": 0.7333,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 61117,
+      "tokens_out": 14319
+    }
+  },
+  "inflation_p95": {},
+  "by_variant_model": {
+    "P1|us.amazon.nova-micro-v1:0": {
+      "n_ok": 270,
+      "task_success": 0.2296,
+      "grounding": 0.2444,
+      "escalation_rate": 0.0
+    },
+    "P3e|us.amazon.nova-micro-v1:0": {
+      "n_ok": 270,
+      "task_success": 0.7148,
+      "grounding": 0.7259,
+      "escalation_rate": 0.0
+    },
+    "P3f|us.amazon.nova-micro-v1:0": {
+      "n_ok": 269,
+      "task_success": 0.7249,
+      "grounding": 0.7472,
+      "escalation_rate": 0.0
+    }
+  },
+  "all_signatures_ok": true,
+  "n_per_cell": 90,
+  "rho": 0.7,
+  "models": [
+    "us.amazon.nova-micro-v1:0"
+  ],
+  "fake_model": false,
+  "region": "us-east-1",
+  "remote_region": "us-west-2"
+}

@@ -1,0 +1,177 @@
+{
+  "evidence_class": "live",
+  "cells": {
+    "P1|us.amazon.nova-lite-v1:0|1|s2": {
+      "n": 30,
+      "n_ok": 30,
+      "n_throttled": 0,
+      "p50_s": 24.4093,
+      "p95_s": 48.6667,
+      "task_success": 0.6,
+      "grounding": 0.6667,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 29.6667,
+      "tokens_in": 149404,
+      "tokens_out": 44567
+    },
+    "P2|us.amazon.nova-lite-v1:0|1|s2": {
+      "n": 30,
+      "n_ok": 30,
+      "n_throttled": 0,
+      "p50_s": 5.3914,
+      "p95_s": 11.1913,
+      "task_success": 1.0,
+      "grounding": 1.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.9333,
+      "tokens_in": 37628,
+      "tokens_out": 4813
+    },
+    "P3e|us.amazon.nova-lite-v1:0|1|s2": {
+      "n": 30,
+      "n_ok": 28,
+      "n_throttled": 0,
+      "p50_s": 9.1329,
+      "p95_s": 14.228,
+      "task_success": 0.8929,
+      "grounding": 0.8214,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 17.7857,
+      "tokens_in": 113065,
+      "tokens_out": 21978
+    },
+    "P3f|us.amazon.nova-lite-v1:0|1|s2": {
+      "n": 30,
+      "n_ok": 27,
+      "n_throttled": 0,
+      "p50_s": 15.4618,
+      "p95_s": 27.3818,
+      "task_success": 0.8889,
+      "grounding": 0.8519,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 17.5556,
+      "tokens_in": 107540,
+      "tokens_out": 20811
+    },
+    "P4|us.amazon.nova-lite-v1:0|1|s2": {
+      "n": 30,
+      "n_ok": 30,
+      "n_throttled": 0,
+      "p50_s": 18.4079,
+      "p95_s": 38.6198,
+      "task_success": 0.7,
+      "grounding": 0.7,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 17.8,
+      "tokens_in": 138144,
+      "tokens_out": 21718
+    },
+    "P5|us.amazon.nova-lite-v1:0|1|s2": {
+      "n": 30,
+      "n_ok": 30,
+      "n_throttled": 0,
+      "p50_s": 4.5265,
+      "p95_s": 9.7077,
+      "task_success": 0.5333,
+      "grounding": 0.5333,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.9333,
+      "tokens_in": 41675,
+      "tokens_out": 5034
+    },
+    "P6|us.amazon.nova-lite-v1:0|1|s2": {
+      "n": 30,
+      "n_ok": 30,
+      "n_throttled": 0,
+      "p50_s": 4.7108,
+      "p95_s": 11.4734,
+      "task_success": 0.9667,
+      "grounding": 0.9667,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.9333,
+      "tokens_in": 37628,
+      "tokens_out": 4815
+    },
+    "P7|us.amazon.nova-lite-v1:0|1|s2": {
+      "n": 30,
+      "n_ok": 30,
+      "n_throttled": 0,
+      "p50_s": 4.8787,
+      "p95_s": 10.5097,
+      "task_success": 1.0,
+      "grounding": 1.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.9333,
+      "tokens_in": 37628,
+      "tokens_out": 4827
+    }
+  },
+  "inflation_p95": {},
+  "by_variant_model": {
+    "P1|us.amazon.nova-lite-v1:0": {
+      "n_ok": 30,
+      "task_success": 0.6,
+      "grounding": 0.6667,
+      "escalation_rate": 0.0
+    },
+    "P2|us.amazon.nova-lite-v1:0": {
+      "n_ok": 30,
+      "task_success": 1.0,
+      "grounding": 1.0,
+      "escalation_rate": 0.0
+    },
+    "P3e|us.amazon.nova-lite-v1:0": {
+      "n_ok": 28,
+      "task_success": 0.8929,
+      "grounding": 0.8214,
+      "escalation_rate": 0.0
+    },
+    "P3f|us.amazon.nova-lite-v1:0": {
+      "n_ok": 27,
+      "task_success": 0.8889,
+      "grounding": 0.8519,
+      "escalation_rate": 0.0
+    },
+    "P4|us.amazon.nova-lite-v1:0": {
+      "n_ok": 30,
+      "task_success": 0.7,
+      "grounding": 0.7,
+      "escalation_rate": 0.0
+    },
+    "P5|us.amazon.nova-lite-v1:0": {
+      "n_ok": 30,
+      "task_success": 0.5333,
+      "grounding": 0.5333,
+      "escalation_rate": 0.0
+    },
+    "P6|us.amazon.nova-lite-v1:0": {
+      "n_ok": 30,
+      "task_success": 0.9667,
+      "grounding": 0.9667,
+      "escalation_rate": 0.0
+    },
+    "P7|us.amazon.nova-lite-v1:0": {
+      "n_ok": 30,
+      "task_success": 1.0,
+      "grounding": 1.0,
+      "escalation_rate": 0.0
+    }
+  },
+  "all_signatures_ok": true,
+  "n_per_cell": 30,
+  "rho": 0.7,
+  "models": [
+    "us.amazon.nova-lite-v1:0"
+  ],
+  "fake_model": false,
+  "region": "us-east-1",
+  "remote_region": "us-west-2"
+}

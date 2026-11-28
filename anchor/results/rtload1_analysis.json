@@ -1,0 +1,274 @@
+{
+  "evidence_class": "live",
+  "burst": {
+    "burst_factor": 5.0,
+    "burst_fraction": 0.2,
+    "burst_cycle_s": 60.0
+  },
+  "cells": {
+    "P1:s1": {
+      "n": 60,
+      "n_ok": 60,
+      "status": {
+        "ok": 60
+      },
+      "p50_s": 10.764,
+      "p90_s": 12.638,
+      "max_s": 13.092,
+      "schedule_span_s": 342.6,
+      "offered_rps": 0.1751,
+      "peak_in_flight": 7
+    },
+    "P1:s3": {
+      "n": 60,
+      "n_ok": 60,
+      "status": {
+        "ok": 60
+      },
+      "p50_s": 10.702,
+      "p90_s": 12.583,
+      "max_s": 13.252,
+      "schedule_span_s": 370.4,
+      "offered_rps": 0.162,
+      "peak_in_flight": 11
+    },
+    "P2:s1": {
+      "n": 60,
+      "n_ok": 60,
+      "status": {
+        "ok": 60
+      },
+      "p50_s": 6.505,
+      "p90_s": 8.489,
+      "max_s": 8.648,
+      "schedule_span_s": 342.6,
+      "offered_rps": 0.1751,
+      "peak_in_flight": 5
+    },
+    "P2:s3": {
+      "n": 60,
+      "n_ok": 60,
+      "status": {
+        "ok": 60
+      },
+      "p50_s": 6.582,
+      "p90_s": 8.555,
+      "max_s": 8.704,
+      "schedule_span_s": 370.4,
+      "offered_rps": 0.162,
+      "peak_in_flight": 8
+    },
+    "P3:s1": {
+      "n": 60,
+      "n_ok": 60,
+      "status": {
+        "ok": 60
+      },
+      "p50_s": 8.53,
+      "p90_s": 10.521,
+      "max_s": 10.933,
+      "schedule_span_s": 342.6,
+      "offered_rps": 0.1751,
+      "peak_in_flight": 6
+    },
+    "P3:s3": {
+      "n": 60,
+      "n_ok": 60,
+      "status": {
+        "ok": 60
+      },
+      "p50_s": 8.421,
+      "p90_s": 10.183,
+      "max_s": 10.831,
+      "schedule_span_s": 370.4,
+      "offered_rps": 0.162,
+      "peak_in_flight": 10
+    },
+    "P4:s1": {
+      "n": 60,
+      "n_ok": 60,
+      "status": {
+        "ok": 60
+      },
+      "p50_s": 9.317,
+      "p90_s": 11.116,
+      "max_s": 11.572,
+      "schedule_span_s": 342.6,
+      "offered_rps": 0.1751,
+      "peak_in_flight": 6
+    },
+    "P4:s3": {
+      "n": 60,
+      "n_ok": 60,
+      "status": {
+        "ok": 60
+      },
+      "p50_s": 9.371,
+      "p90_s": 11.238,
+      "max_s": 11.434,
+      "schedule_span_s": 370.4,
+      "offered_rps": 0.162,
+      "peak_in_flight": 10
+    },
+    "P5:s1": {
+      "n": 60,
+      "n_ok": 60,
+      "status": {
+        "ok": 60
+      },
+      "p50_s": 7.012,
+      "p90_s": 9.071,
+      "max_s": 9.195,
+      "schedule_span_s": 342.6,
+      "offered_rps": 0.1751,
+      "peak_in_flight": 5
+    },
+    "P5:s3": {
+      "n": 60,
+      "n_ok": 60,
+      "status": {
+        "ok": 60
+      },
+      "p50_s": 6.982,
+      "p90_s": 8.998,
+      "max_s": 9.143,
+      "schedule_span_s": 370.4,
+      "offered_rps": 0.162,
+      "peak_in_flight": 8
+    }
+  },
+  "s3_over_s1": {
+    "P1": {
+      "p50": 0.994,
+      "p50_ci95": [
+        0.98,
+        1.005
+      ],
+      "p90": 0.996,
+      "p90_ci95": [
+        0.889,
+        1.08
+      ],
+      "max": 1.012
+    },
+    "P2": {
+      "p50": 1.012,
+      "p50_ci95": [
+        1.002,
+        1.023
+      ],
+      "p90": 1.008,
+      "p90_ci95": [
+        0.817,
+        1.263
+      ],
+      "max": 1.006
+    },
+    "P3": {
+      "p50": 0.987,
+      "p50_ci95": [
+        0.969,
+        1.002
+      ],
+      "p90": 0.968,
+      "p90_ci95": [
+        0.821,
+        1.007
+      ],
+      "max": 0.991
+    },
+    "P4": {
+      "p50": 1.006,
+      "p50_ci95": [
+        0.994,
+        1.02
+      ],
+      "p90": 1.011,
+      "p90_ci95": [
+        0.981,
+        1.178
+      ],
+      "max": 0.988
+    },
+    "P5": {
+      "p50": 0.996,
+      "p50_ci95": [
+        0.983,
+        1.016
+      ],
+      "p90": 0.992,
+      "p90_ci95": [
+        0.978,
+        1.01
+      ],
+      "max": 0.994
+    }
+  },
+  "s3_burst_over_rest_p50": {
+    "P1": {
+      "n_burst": 24,
+      "n_rest": 36,
+      "ratio": 1.006,
+      "ci95": [
+        0.982,
+        1.025
+      ]
+    },
+    "P2": {
+      "n_burst": 24,
+      "n_rest": 36,
+      "ratio": 1.0,
+      "ci95": [
+        0.981,
+        1.017
+      ]
+    },
+    "P3": {
+      "n_burst": 24,
+      "n_rest": 36,
+      "ratio": 1.009,
+      "ci95": [
+        0.997,
+        1.016
+      ]
+    },
+    "P4": {
+      "n_burst": 24,
+      "n_rest": 36,
+      "ratio": 1.02,
+      "ci95": [
+        0.999,
+        1.096
+      ]
+    },
+    "P5": {
+      "n_burst": 24,
+      "n_rest": 36,
+      "ratio": 1.022,
+      "ci95": [
+        0.983,
+        1.054
+      ]
+    }
+  },
+  "comparable_across_patterns": false,
+  "tests_bus_elasticity": false,
+  "totals": {
+    "patterns": 5,
+    "cells": 10,
+    "requests": 600,
+    "ok": 600,
+    "not_ok": 0,
+    "throttled": 0,
+    "peak_in_flight_max": 11,
+    "s3_over_s1_p50_range": [
+      0.987,
+      1.012
+    ],
+    "s3_over_s1_p90_range": [
+      0.968,
+      1.011
+    ]
+  },
+  "prefix": "rtload1"
+}

@@ -1,0 +1,16 @@
+{
+  "required": [
+    "accountName"
+  ],
+  "unevaluatedProperties": false,
+  "properties": {
+    "accountName": {
+      "title": "Account name",
+      "description": "The exact name of the customer account in the user's question.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

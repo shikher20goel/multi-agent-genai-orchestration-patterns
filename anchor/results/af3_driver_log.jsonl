@@ -1,0 +1,28 @@
+{"t": 1795797942.6553373, "cell": "P3e:s3", "event": "allowance_spent_wait"}
+{"t": 1795798544.2540932, "cell": "P3e:s3", "event": "allowance_spent_wait"}
+{"t": 1795799360.7205691, "cell": "P3e:s3", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795799571.8281517, "cell": "P3f:s3", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795799648.6100254, "cell": "P5:s1", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795799720.9272566, "cell": "P6:s1", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795799796.5111654, "cell": "P7:s1", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795800035.1112597, "cell": "P1:s3", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795800101.4633954, "cell": "P2:s3", "event": "cell_done", "n": 15, "ok": 8, "fallback": 7}
+{"t": 1795800703.4267068, "cell": "P2:s3", "event": "allowance_spent_wait"}
+{"t": 1795801231.2705147, "cell": "P2:s3", "event": "allowance_spent_wait"}
+{"t": 1795801833.4198196, "cell": "P2:s3", "event": "allowance_spent_wait"}
+{"t": 1795802435.5474913, "cell": "P2:s3", "event": "allowance_spent_wait"}
+{"t": 1795803115.906811, "cell": "P2:s3", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795803336.1594493, "cell": "P4:s3", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795803412.8829906, "cell": "P5:s3", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795803485.5216885, "cell": "P6:s3", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795803559.905236, "cell": "P7:s3", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795803788.8918896, "cell": "P4:s1", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795803864.7069848, "cell": "P2:s1", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795804054.842156, "cell": "P3e:s1", "event": "cell_done", "n": 15, "ok": 11, "fallback": 4}
+{"t": 1795804656.998233, "cell": "P3e:s1", "event": "allowance_spent_wait"}
+{"t": 1795805258.815226, "cell": "P3e:s1", "event": "allowance_spent_wait"}
+{"t": 1795805861.3571436, "cell": "P3e:s1", "event": "allowance_spent_wait"}
+{"t": 1795806463.6577241, "cell": "P3e:s1", "event": "allowance_spent_wait"}
+{"t": 1795807266.7986236, "cell": "P3e:s1", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795807489.3732035, "cell": "P3f:s1", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}
+{"t": 1795807753.2614546, "cell": "P1:s1", "event": "cell_done", "n": 15, "ok": 15, "fallback": 0}

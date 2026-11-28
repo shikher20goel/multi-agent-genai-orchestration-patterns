@@ -79,8 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     make_cost_per_1k(ledger, out / "cost_per_1k.png")
     print(f"wrote {out / 'cost_per_1k.png'} and {out / 'cost_ledger.csv'}")
     print("note: the Agentforce-vs-Bedrock cost gap is dominated by the "
-          "$2/conversation Agentforce assumption (configs/costs.yaml) "
-          "[HUMAN: confirm]")
+          "$2/conversation Agentforce assumption (configs/costs.yaml)")
     return 0
 
 
