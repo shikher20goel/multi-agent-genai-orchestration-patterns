@@ -300,6 +300,10 @@ than single-call) held in seven of the eight blocks of the repeats; in the eight
 took about two minutes in a single-worker cell and the requests behind it queued. A cell's median
 moved by 19% at the median cell across the three occasions. Neither repeat replaces `factorial1`
 in any table, and no cell was run again.
+The analysis script was changed after the runs in two ways only: Kendall tau is written to four
+decimals instead of three, and two descriptions were added and marked `post_hoc` (the common
+shift of the repeats, and movement relative to the Pipeline). The planned measures M1 to M3 are
+computed as in the version pushed before the runs (commit 0f20e62).
 
 **Open-loop run.** The analysis plan is `anchor/agentcore/OPENLOOP_PLAN.md`. The driver stores the
 plan's sha256 in `rt1_plan.json` before the first timed request, and
