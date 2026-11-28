@@ -366,3 +366,37 @@ def test_agentforce_access_probe_judges_refusals_and_controls():
     assert (s["control_requests"], s["control_succeeded"]) == (1, 1)
     src = Path(AP.__file__).read_text()
     assert "print(tok" not in src and "access_token\"])" not in src.replace('t.json()["access_token"]', "")
+
+
+def test_between_run_analysis_measures_range_coverage_and_recurrence():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import numpy as np
+
+    import analyze_between_run as BR
+    rng = np.random.default_rng(3)
+    base_lat = {"P1": 1.5, "P3e": 1.3, "P3f": 2.4, "P4": 1.6, "P2": 0.4, "P5": 0.45, "P6": 0.42, "P7": 0.44}
+
+    def run(scale):
+        recs = []
+        for v, mu in base_lat.items():
+            for c in (1, 8):
+                for sch in ("s1", "s3"):
+                    for i in range(30):
+                        recs.append({"variant": v, "model": "us.amazon.nova-micro-v1:0", "concurrency": c,
+                                     "schedule": sch, "seq": i, "task_id": f"T{i}", "kind": "sla", "status": "ok",
+                                     "latency_s": float(mu * scale * rng.uniform(0.95, 1.05)), "invocations": 1,
+                                     "service_calls": 0, "guardrails": 0, "signature_ok": True, "correct": True,
+                                     "grounded": True, "escalated": False, "tokens_in": 10, "tokens_out": 5})
+        return recs
+    base = run(1.0)
+    same = BR.analyse(base, {"r1": run(1.0), "r2": run(1.0)})
+    assert same["M2_repeat_medians_inside_base_ci"]["of"] == 64 and same["M2_repeat_medians_inside_base_ci"]["share"] > 0.6
+    assert same["predictions"]["P-a_coarse_ordering_in_all_blocks_on_both_repeats"]
+    assert same["predictions"]["P-b_fixed_over_elastic_above_1_at_c1_on_both_repeats"]
+    shifted = BR.analyse(base, {"r1": run(0.8), "r2": run(0.8)})         # a common 20% shift on the repeats
+    assert shifted["M2_repeat_medians_inside_base_ci"]["inside"] == 0 and shifted["predictions"]["P-c_coverage_below_0.95"]
+    assert 0.15 < shifted["M1_relative_range_of_cell_medians"]["all"]["median"] < 0.30
+    ph = shifted["post_hoc"]
+    assert abs(ph["shift_of_repeat_medians"]["r1"]["median_ratio_to_base"] - 0.8) < 0.02
+    assert ph["ratio_to_pipeline_relative_range"]["median"] < 0.05      # a common shift leaves ratios in place
+    assert shifted["M3_by_occasion"]["r1"]["blocks_with_coarse_ordering"] == 2

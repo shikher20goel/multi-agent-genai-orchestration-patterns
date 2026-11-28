@@ -6,6 +6,11 @@ across occasions (M1), how many repeat medians fall inside the original run's wi
 bootstrap interval (M2), and whether the three results the paper takes from the factorial
 recur on each occasion (M3). Nothing here calls a model or a cloud service.
 
+Two further descriptions were added after the first repeat was seen and are marked ``post_hoc``
+in the output: the common shift of a repeat's medians against the original run's, and how much
+a cell's median moves once it is divided by the Pipeline's median on the same occasion (the
+form in which the paper states its latency results).
+
 Usage:
     python scripts/analyze_between_run.py --base factorial1 --repeats factrep1,factrep2
 """
@@ -57,7 +62,7 @@ def headline(records: list[dict]) -> dict:
         s = [med.get(f"{v}|{b}|s1") for v in SINGLE]
         order[b] = bool(all(x is not None for x in m + s) and min(m) > max(s))
     _, rows = F.analyse(records)
-    tau = {k: round(v["tau"], 3) for k, v in F.rank_agreement(rows).items()}
+    tau = {k: round(v["tau"], 4) for k, v in F.rank_agreement(rows).items()}
     pool = {}
     for b in blocks:
         f, e = lat.get(f"P3f|{b}|s3"), lat.get(f"P3e|{b}|s3")
@@ -70,6 +75,41 @@ def headline(records: list[dict]) -> dict:
             "kendall_tau_with_simulation": tau,
             "fixed_over_elastic_p90_s3": pool,
             "fixed_over_elastic_above_1_at_c1": {b: pool[b] > 1 for b in pool if b.endswith("|1")}}
+
+
+def post_hoc(lat0: dict, lats: dict[str, dict]) -> dict:
+    """Not in the plan: the common shift per repeat, and the stability of ratios to the Pipeline."""
+    med0 = {k: float(np.median(v)) for k, v in lat0.items()}
+    shift = {}
+    for name, lat in lats.items():
+        r = np.array([float(np.median(lat[k])) / med0[k] for k in med0 if k in lat])
+        shift[name] = {"median_ratio_to_base": round(float(np.median(r)), 3),
+                       "share_of_cells_faster_than_base": round(float(np.mean(r < 1)), 3),
+                       "q10": round(float(np.quantile(r, 0.1)), 3), "q90": round(float(np.quantile(r, 0.9)), 3),
+                       "min": round(float(r.min()), 3), "max": round(float(r.max()), 3),
+                       "largest": max(((k, round(float(np.median(lat[k])) / med0[k], 3)) for k in med0 if k in lat),
+                                      key=lambda kv: abs(np.log(kv[1])))}
+    occasions = [med0] + [{k: float(np.median(v)) for k, v in lat.items()} for lat in lats.values()]
+    rel, rr = {}, []
+    for k in med0:
+        v, m, c, sched = k.split("|")
+        if v == "P2":
+            continue
+        ref = f"P2|{m}|{c}|{sched}"
+        x = [o[k] / o[ref] for o in occasions if k in o and ref in o]
+        if len(x) > 1:
+            rel[k] = {"ratio_to_pipeline": [round(a, 3) for a in x],
+                      "relative_range": round((max(x) - min(x)) / float(np.mean(x)), 4)}
+            rr.append(rel[k]["relative_range"])
+    multi = {k: v["ratio_to_pipeline"] for k, v in rel.items() if k.split("|")[0] in MULTI}
+    lo = min(min(v) for v in multi.values()) if multi else None
+    return {"post_hoc": True, "shift_of_repeat_medians": shift,
+            "ratio_to_pipeline_relative_range": {"cells": len(rr), "median": round(float(np.median(rr)), 3),
+                                                 "max": round(float(max(rr)), 3),
+                                                 "share_over_10pct": round(float(np.mean(np.array(rr) > 0.10)), 3),
+                                                 "share_over_25pct": round(float(np.mean(np.array(rr) > 0.25)), 3)},
+            "smallest_multi_call_ratio_to_pipeline_on_any_occasion": round(lo, 3) if lo else None,
+            "ratio_to_pipeline_by_cell": rel}
 
 
 def analyse(base: list[dict], repeats: dict[str, list[dict]]) -> dict:
@@ -112,6 +152,7 @@ def analyse(base: list[dict], repeats: dict[str, list[dict]]) -> dict:
             "P-b_fixed_over_elastic_above_1_at_c1_on_both_repeats":
                 bool(reps) and all(all(o["fixed_over_elastic_above_1_at_c1"].values()) for o in reps),
             "P-c_coverage_below_0.95": bool(total) and inside / total < 0.95},
+        "post_hoc": post_hoc(lat0, lats),
         "cells": cells}
 
 
@@ -125,7 +166,9 @@ def main(argv=None) -> int:
     res = analyse(load(a.base), {n: load(n) for n in names})
     res["base_prefix"] = a.base
     (RESULTS / a.out).write_text(json.dumps(res, indent=2) + "\n")
-    print(json.dumps({k: v for k, v in res.items() if k != "cells"}, indent=2))
+    brief = {k: v for k, v in res.items() if k != "cells"}
+    brief["post_hoc"] = {k: v for k, v in res["post_hoc"].items() if k != "ratio_to_pipeline_by_cell"}
+    print(json.dumps(brief, indent=2))
     return 0
 
 

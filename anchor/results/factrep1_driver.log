@@ -1,0 +1,200 @@
+cells=64 requests=2112 model_calls=4752
+P1 us.amazon.nova-micro-v1:0 c=1 s1: 30/30 ok
+P1 us.amazon.nova-micro-v1:0 c=1 s3: 30/30 ok
+P1 us.amazon.nova-micro-v1:0 c=8 s1: 30/30 ok
+P1 us.amazon.nova-micro-v1:0 c=8 s3: 19/30 ok
+P2 us.amazon.nova-micro-v1:0 c=1 s1: 30/30 ok
+P2 us.amazon.nova-micro-v1:0 c=1 s3: 30/30 ok
+P2 us.amazon.nova-micro-v1:0 c=8 s1: 30/30 ok
+P2 us.amazon.nova-micro-v1:0 c=8 s3: 30/30 ok
+P3e us.amazon.nova-micro-v1:0 c=1 s1: 30/30 ok
+P3e us.amazon.nova-micro-v1:0 c=1 s3: 30/30 ok
+P3e us.amazon.nova-micro-v1:0 c=8 s1: 30/30 ok
+P3e us.amazon.nova-micro-v1:0 c=8 s3: 30/30 ok
+P3f us.amazon.nova-micro-v1:0 c=1 s1: 30/30 ok
+P3f us.amazon.nova-micro-v1:0 c=1 s3: 30/30 ok
+P3f us.amazon.nova-micro-v1:0 c=8 s1: 30/30 ok
+P3f us.amazon.nova-micro-v1:0 c=8 s3: 30/30 ok
+P4 us.amazon.nova-micro-v1:0 c=1 s1: 30/30 ok
+P4 us.amazon.nova-micro-v1:0 c=1 s3: 30/30 ok
+P4 us.amazon.nova-micro-v1:0 c=8 s1: 30/30 ok
+P4 us.amazon.nova-micro-v1:0 c=8 s3: 30/30 ok
+P5 us.amazon.nova-micro-v1:0 c=1 s1: 30/30 ok
+P5 us.amazon.nova-micro-v1:0 c=1 s3: 30/30 ok
+P5 us.amazon.nova-micro-v1:0 c=8 s1: 30/30 ok
+P5 us.amazon.nova-micro-v1:0 c=8 s3: 30/30 ok
+P6 us.amazon.nova-micro-v1:0 c=1 s1: 30/30 ok
+P6 us.amazon.nova-micro-v1:0 c=1 s3: 30/30 ok
+P6 us.amazon.nova-micro-v1:0 c=8 s1: 30/30 ok
+P6 us.amazon.nova-micro-v1:0 c=8 s3: 30/30 ok
+P7 us.amazon.nova-micro-v1:0 c=1 s1: 30/30 ok
+P7 us.amazon.nova-micro-v1:0 c=1 s3: 30/30 ok
+P7 us.amazon.nova-micro-v1:0 c=8 s1: 30/30 ok
+P7 us.amazon.nova-micro-v1:0 c=8 s3: 30/30 ok
+P1 us.amazon.nova-lite-v1:0 c=1 s1: 30/30 ok
+P1 us.amazon.nova-lite-v1:0 c=1 s3: 30/30 ok
+P1 us.amazon.nova-lite-v1:0 c=8 s1: 29/30 ok
+P1 us.amazon.nova-lite-v1:0 c=8 s3: 26/30 ok
+P2 us.amazon.nova-lite-v1:0 c=1 s1: 30/30 ok
+P2 us.amazon.nova-lite-v1:0 c=1 s3: 30/30 ok
+P2 us.amazon.nova-lite-v1:0 c=8 s1: 30/30 ok
+P2 us.amazon.nova-lite-v1:0 c=8 s3: 30/30 ok
+P3e us.amazon.nova-lite-v1:0 c=1 s1: 30/30 ok
+P3e us.amazon.nova-lite-v1:0 c=1 s3: 29/30 ok
+P3e us.amazon.nova-lite-v1:0 c=8 s1: 29/30 ok
+P3e us.amazon.nova-lite-v1:0 c=8 s3: 29/30 ok
+P3f us.amazon.nova-lite-v1:0 c=1 s1: 29/30 ok
+P3f us.amazon.nova-lite-v1:0 c=1 s3: 29/30 ok
+P3f us.amazon.nova-lite-v1:0 c=8 s1: 29/30 ok
+P3f us.amazon.nova-lite-v1:0 c=8 s3: 29/30 ok
+P4 us.amazon.nova-lite-v1:0 c=1 s1: 30/30 ok
+P4 us.amazon.nova-lite-v1:0 c=1 s3: 30/30 ok
+P4 us.amazon.nova-lite-v1:0 c=8 s1: 30/30 ok
+P4 us.amazon.nova-lite-v1:0 c=8 s3: 30/30 ok
+P5 us.amazon.nova-lite-v1:0 c=1 s1: 30/30 ok
+P5 us.amazon.nova-lite-v1:0 c=1 s3: 30/30 ok
+P5 us.amazon.nova-lite-v1:0 c=8 s1: 30/30 ok
+P5 us.amazon.nova-lite-v1:0 c=8 s3: 30/30 ok
+P6 us.amazon.nova-lite-v1:0 c=1 s1: 30/30 ok
+P6 us.amazon.nova-lite-v1:0 c=1 s3: 30/30 ok
+P6 us.amazon.nova-lite-v1:0 c=8 s1: 30/30 ok
+P6 us.amazon.nova-lite-v1:0 c=8 s3: 30/30 ok
+P7 us.amazon.nova-lite-v1:0 c=1 s1: 30/30 ok
+P7 us.amazon.nova-lite-v1:0 c=1 s3: 30/30 ok
+P7 us.amazon.nova-lite-v1:0 c=8 s1: 30/30 ok
+P7 us.amazon.nova-lite-v1:0 c=8 s3: 30/30 ok
+{
+ "by_variant_model": {
+  "P1|us.amazon.nova-lite-v1:0": {
+   "n_ok": 115,
+   "task_success": 0.9391,
+   "grounding": 0.9565,
+   "escalation_rate": 0.0
+  },
+  "P1|us.amazon.nova-micro-v1:0": {
+   "n_ok": 109,
+   "task_success": 0.3119,
+   "grounding": 0.3211,
+   "escalation_rate": 0.0
+  },
+  "P2|us.amazon.nova-lite-v1:0": {
+   "n_ok": 120,
+   "task_success": 1.0,
+   "grounding": 1.0,
+   "escalation_rate": 0.0
+  },
+  "P2|us.amazon.nova-micro-v1:0": {
+   "n_ok": 120,
+   "task_success": 0.375,
+   "grounding": 0.375,
+   "escalation_rate": 0.0
+  },
+  "P3e|us.amazon.nova-lite-v1:0": {
+   "n_ok": 117,
+   "task_success": 0.9658,
+   "grounding": 0.9658,
+   "escalation_rate": 0.0
+  },
+  "P3e|us.amazon.nova-micro-v1:0": {
+   "n_ok": 120,
+   "task_success": 0.6583,
+   "grounding": 0.6833,
+   "escalation_rate": 0.0
+  },
+  "P3f|us.amazon.nova-lite-v1:0": {
+   "n_ok": 116,
+   "task_success": 0.9655,
+   "grounding": 0.9655,
+   "escalation_rate": 0.0
+  },
+  "P3f|us.amazon.nova-micro-v1:0": {
+   "n_ok": 120,
+   "task_success": 0.65,
+   "grounding": 0.65,
+   "escalation_rate": 0.0
+  },
+  "P4|us.amazon.nova-lite-v1:0": {
+   "n_ok": 120,
+   "task_success": 0.9667,
+   "grounding": 0.9667,
+   "escalation_rate": 0.0
+  },
+  "P4|us.amazon.nova-micro-v1:0": {
+   "n_ok": 120,
+   "task_success": 0.2417,
+   "grounding": 0.2417,
+   "escalation_rate": 0.0
+  },
+  "P5|us.amazon.nova-lite-v1:0": {
+   "n_ok": 120,
+   "task_success": 0.8667,
+   "grounding": 0.8667,
+   "escalation_rate": 0.0
+  },
+  "P5|us.amazon.nova-micro-v1:0": {
+   "n_ok": 120,
+   "task_success": 0.7083,
+   "grounding": 0.7083,
+   "escalation_rate": 0.0
+  },
+  "P6|us.amazon.nova-lite-v1:0": {
+   "n_ok": 120,
+   "task_success": 1.0,
+   "grounding": 1.0,
+   "escalation_rate": 0.0
+  },
+  "P6|us.amazon.nova-micro-v1:0": {
+   "n_ok": 120,
+   "task_success": 0.3917,
+   "grounding": 0.3917,
+   "escalation_rate": 0.6083
+  },
+  "P7|us.amazon.nova-lite-v1:0": {
+   "n_ok": 120,
+   "task_success": 0.9917,
+   "grounding": 0.9917,
+   "escalation_rate": 0.0
+  },
+  "P7|us.amazon.nova-micro-v1:0": {
+   "n_ok": 120,
+   "task_success": 0.3917,
+   "grounding": 0.3917,
+   "escalation_rate": 0.0
+  }
+ },
+ "inflation_p95": {
+  "P1|us.amazon.nova-lite-v1:0|1": 1.219,
+  "P1|us.amazon.nova-lite-v1:0|8": 1.049,
+  "P1|us.amazon.nova-micro-v1:0|1": 1.406,
+  "P1|us.amazon.nova-micro-v1:0|8": 0.264,
+  "P2|us.amazon.nova-lite-v1:0|1": 1.345,
+  "P2|us.amazon.nova-lite-v1:0|8": 1.134,
+  "P2|us.amazon.nova-micro-v1:0|1": 1.136,
+  "P2|us.amazon.nova-micro-v1:0|8": 1.038,
+  "P3e|us.amazon.nova-lite-v1:0|1": 1.076,
+  "P3e|us.amazon.nova-lite-v1:0|8": 1.019,
+  "P3e|us.amazon.nova-micro-v1:0|1": 1.022,
+  "P3e|us.amazon.nova-micro-v1:0|8": 1.034,
+  "P3f|us.amazon.nova-lite-v1:0|1": 1.098,
+  "P3f|us.amazon.nova-lite-v1:0|8": 0.926,
+  "P3f|us.amazon.nova-micro-v1:0|1": 1.46,
+  "P3f|us.amazon.nova-micro-v1:0|8": 1.039,
+  "P4|us.amazon.nova-lite-v1:0|1": 1.265,
+  "P4|us.amazon.nova-lite-v1:0|8": 1.004,
+  "P4|us.amazon.nova-micro-v1:0|1": 1.206,
+  "P4|us.amazon.nova-micro-v1:0|8": 1.016,
+  "P5|us.amazon.nova-lite-v1:0|1": 1.338,
+  "P5|us.amazon.nova-lite-v1:0|8": 1.09,
+  "P5|us.amazon.nova-micro-v1:0|1": 1.233,
+  "P5|us.amazon.nova-micro-v1:0|8": 0.93,
+  "P6|us.amazon.nova-lite-v1:0|1": 1.162,
+  "P6|us.amazon.nova-lite-v1:0|8": 1.094,
+  "P6|us.amazon.nova-micro-v1:0|1": 1.301,
+  "P6|us.amazon.nova-micro-v1:0|8": 1.133,
+  "P7|us.amazon.nova-lite-v1:0|1": 1.383,
+  "P7|us.amazon.nova-lite-v1:0|8": 1.104,
+  "P7|us.amazon.nova-micro-v1:0|1": 1.339,
+  "P7|us.amazon.nova-micro-v1:0|8": 0.859
+ },
+ "all_signatures_ok": true
+}

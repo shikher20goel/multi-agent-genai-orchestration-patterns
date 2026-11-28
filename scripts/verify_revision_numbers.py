@@ -281,6 +281,45 @@ def main() -> int:
              a["stage1_executions"], a["stage2_executions"]) == (33, [], ["AopStageLookup"], 36, 33))
         checks["native pipeline: median latency 4.4 s, maximum 5.7 s"] = (
             (round(nat["latency_p50_s"], 1), round(nat["latency_max_s"], 1)) == (4.4, 5.7))
+    acc = load("afaccess1_summary.json")
+    if acc:
+        b = acc["by_class"]
+        checks["Salesforce access probe: 45 requests; 35 of 35 refusal-class requests refused, none granted; 10 of 10 controls succeeded"] = (
+            (acc["requests"], acc["negative_requests"], acc["negative_refused"], acc["negative_granted"],
+             acc["control_requests"], acc["control_succeeded"]) == (45, 35, 35, 0, 10, 10))
+        checks["Salesforce access probe: HTTP 404 (no token, random token, ended session), 401 (altered token), 400 (wrong secret, unknown agent); forged hand-off rejected 5 of 5"] = (
+            [b[k]["http_statuses"] for k in ("no_token", "random_token", "ended_session", "altered_token",
+                                             "wrong_secret", "unknown_agent")]
+            == [[404], [404], [404], [401], [400], [400]] and b["wrong_secret"]["error_codes"] == ["invalid_client"]
+            and (b["forged_handoff"]["as_expected"], b["forged_handoff"]["n"]) == (5, 5))
+    br = load("between_run_analysis.json")
+    if br:
+        occ = [br["M3_by_occasion"][k] for k in ["base"] + br["repeat_prefixes"]]
+        m1, m2, ph = br["M1_relative_range_of_cell_medians"]["all"], br["M2_repeat_medians_inside_base_ci"], br["post_hoc"]
+        checks["repeat runs: 1,908, 1,897 and 1,897 of 1,920 completed; 6, 15 and 16 throttled"] = (
+            [(o["n"], o["n_ok"], o["n_throttled"]) for o in occ] == [(1920, 1908, 6), (1920, 1897, 15), (1920, 1897, 16)])
+        checks["repeat runs: coarse ordering in 4, 4 and 3 of 4 blocks; predictions P-a failed, P-b and P-c held"] = (
+            [o["blocks_with_coarse_ordering"] for o in occ] == [4, 4, 3]
+            and list(br["predictions"].values()) == [False, True, True])
+        checks["repeat runs: 23 of 128 repeat medians (18%) inside the first run's interval; median variation 19%, over 10% in 95% of cells"] = (
+            (m2["inside"], m2["of"], round(100 * m2["share"]), round(100 * m1["median"]), round(100 * m1["share_over_10pct"]))
+            == (23, 128, 18, 19, 95))
+        tau = {b: sorted(round(o["kendall_tau_with_simulation"][b], 2) for o in occ)
+               for b in ("micro|1", "lite|1", "micro|8", "lite|8")}
+        checks["repeat runs: Kendall tau ranges 0.62-0.90, 0.33-0.81, 0.71-0.90, 0.24-0.81"] = (
+            [(v[0], v[-1]) for v in tau.values()] == [(0.62, 0.90), (0.33, 0.81), (0.71, 0.90), (0.24, 0.81)])
+        fe = {b: [o["fixed_over_elastic_p90_s3"][b] for o in occ] for b in ("micro|1", "lite|1")}
+        checks["repeat runs: fixed over elastic p90 under S3 at concurrency 1 is 3.5-3.9 (Nova Micro) and 3.1-3.5 (Nova Lite)"] = (
+            3.44 < min(fe["micro|1"]) and max(fe["micro|1"]) < 3.95 and 3.05 < min(fe["lite|1"]) and max(fe["lite|1"]) < 3.55)
+        sh = [ph["shift_of_repeat_medians"][k] for k in br["repeat_prefixes"]]
+        checks["repeat runs (post hoc): repeats 13% and 14% faster at the median cell, 89% and 91% of cells faster; ratio to Pipeline varies 15%; smallest multi-call ratio 2.3"] = (
+            [round(100 * (1 - x["median_ratio_to_base"])) for x in sh] == [13, 14]
+            and [round(100 * x["share_of_cells_faster_than_base"]) for x in sh] == [89, 91]
+            and round(100 * ph["ratio_to_pipeline_relative_range"]["median"]) == 15
+            and round(ph["smallest_multi_call_ratio_to_pipeline_on_any_occasion"], 1) == 2.3)
+        c6 = br["cells"]["P6|lite|1|s1"]["medians_s"]
+        checks["repeat runs: the stalled cell (Human-in-the-Loop gate, Nova Lite, concurrency 1, S1) has medians 0.5, 0.5 and 117 s"] = (
+            [round(c6[0], 1), round(c6[1], 1), round(c6[2])] == [0.5, 0.5, 117])
     rt = load("rt1_analysis.json")
     if rt:
         import hashlib

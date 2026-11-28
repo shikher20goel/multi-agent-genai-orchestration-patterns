@@ -276,12 +276,30 @@ the arm separates three classes of call structure, not seven patterns.
 |---|---|---|---|
 | Native build on Agentforce (Section VI-S, Table 39) | A Sequential Pipeline built inside Agentforce: one agent, one topic, two Apex actions sequenced by the platform's planner; 36 requests, with the stage order verified by a proof code and by the org's Apex logs | `afnative1` | `python -m anchor.factorial.native_pipeline run --agent-id <id> --reps 3 --apexlog --prefix afnative1` |
 | Open-loop load on the deployed runtimes (Section VI-T, Table 40) | The seven released modules inside the Amazon Bedrock AgentCore Runtime deployments of August 2026, under S1 and S3, 90 requests per cell, a new runtime session per request (1,260 requests); structure, and the S3-to-S1 latency ratio under a plan stated before the run | `rt1` (planned), `rtload1` (exploratory) | `python anchor/agentcore/run_openloop_arm.py --n 90 --prefix rt1` then `python scripts/analyze_openloop.py --prefix rt1 --compare rtload1` |
+| Access probe on the Salesforce side (Section VI-M) | Requests the Agentforce Agent API must refuse: no token, random token, altered token, wrong client secret, unknown agent, ended session; plus a forged hand-off to stage 2 of the native pipeline; and two control classes that must succeed. 45 requests | `afaccess1` | `python -m anchor.factorial.agentforce_access_probe run --n 5 --prefix afaccess1` |
+| Repeat runs of the live factorial (Section VI-L) | The whole 64-cell grid run twice more, to measure how much a cell moves between occasions; plan in `anchor/factorial/REPEAT_PLAN.md` | `factrep1`, `factrep2` | `python -m anchor.factorial.run_factorial --prefix factrep1` then `python scripts/analyze_between_run.py` |
 
 **Native build.** `salesforce/native_pipeline/` holds the Apex classes, the permission set and the
 agent metadata as deployed, with its own README (what was built, how the order of the stages is
 verified, the six development requests that are not counted, and how to reproduce it in another
 org). Result: 33 of 33 account requests correct with the code that only the second stage issues;
 3 of 3 control requests refused as prescribed. Only this one pattern was built natively.
+
+**Access probe.** 35 of 35 requests that must be refused were refused and none was granted; 10 of
+10 control requests succeeded. It shows that the platform authenticates callers of the Agent API
+and does not serve an ended session. It does not test authorization (the org has one API client),
+record-level access inside an action, or content filtering. The probe's classes were pushed to this
+repository before it was run.
+
+**Repeat runs.** The plan and its three predictions were pushed to this repository before the
+repeats began. Result (`between_run_analysis.json`): two predictions held and one failed. The
+fixed-pool Choreography was slower than the elastic pool under S3 at concurrency 1 on every
+occasion, and the within-run intervals understate the movement between occasions (23 of 128
+repeat medians fell inside the first run's 95% interval). The coarse ordering (multi-call slower
+than single-call) held in seven of the eight blocks of the repeats; in the eighth, one model call
+took about two minutes in a single-worker cell and the requests behind it queued. A cell's median
+moved by 19% at the median cell across the three occasions. Neither repeat replaces `factorial1`
+in any table, and no cell was run again.
 
 **Open-loop run.** The analysis plan is `anchor/agentcore/OPENLOOP_PLAN.md`. The driver stores the
 plan's sha256 in `rt1_plan.json` before the first timed request, and
