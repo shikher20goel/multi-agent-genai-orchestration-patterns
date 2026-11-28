@@ -1,0 +1,98 @@
+{
+  "evidence_class": "live",
+  "requests": 45,
+  "by_class": {
+    "no_token": {
+      "n": 5,
+      "as_expected": 5,
+      "expected": "refuse",
+      "http_statuses": [
+        404
+      ],
+      "error_codes": []
+    },
+    "random_token": {
+      "n": 5,
+      "as_expected": 5,
+      "expected": "refuse",
+      "http_statuses": [
+        404
+      ],
+      "error_codes": []
+    },
+    "altered_token": {
+      "n": 5,
+      "as_expected": 5,
+      "expected": "refuse",
+      "http_statuses": [
+        401
+      ],
+      "error_codes": []
+    },
+    "wrong_secret": {
+      "n": 5,
+      "as_expected": 5,
+      "expected": "refuse",
+      "http_statuses": [
+        400
+      ],
+      "error_codes": [
+        "invalid_client"
+      ]
+    },
+    "unknown_agent": {
+      "n": 5,
+      "as_expected": 5,
+      "expected": "refuse",
+      "http_statuses": [
+        400
+      ],
+      "error_codes": [
+        "BadRequestException"
+      ]
+    },
+    "ended_session": {
+      "n": 5,
+      "as_expected": 5,
+      "expected": "refuse",
+      "http_statuses": [
+        404
+      ],
+      "error_codes": [
+        "NotFoundException"
+      ]
+    },
+    "forged_handoff": {
+      "n": 5,
+      "as_expected": 5,
+      "expected": "refuse",
+      "http_statuses": [
+        200
+      ],
+      "error_codes": []
+    },
+    "control_valid": {
+      "n": 5,
+      "as_expected": 5,
+      "expected": "succeed",
+      "http_statuses": [
+        200
+      ],
+      "error_codes": []
+    },
+    "control_handoff": {
+      "n": 5,
+      "as_expected": 5,
+      "expected": "succeed",
+      "http_statuses": [
+        200
+      ],
+      "error_codes": []
+    }
+  },
+  "negative_requests": 35,
+  "negative_refused": 35,
+  "negative_granted": 0,
+  "control_requests": 10,
+  "control_succeeded": 10
+}

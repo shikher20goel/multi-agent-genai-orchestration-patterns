@@ -1,49 +1,53 @@
-# Per-platform unit-price assumptions for the cost model (task 014; revised
-# under Phase 2 task 105 — both HUMAN-gated).
+# Per-platform unit-price assumptions for the cost model.
 #
 # ONE CONSISTENT UNIT: every "cost_units" value produced by the rig is
-# **USD per request under the dated assumptions in this file**. Every price
-# line carries a source + as-of date; lines marked PLACEHOLDER and
-# [HUMAN: verify] must be human-verified before any manuscript number is
-# final.
+# **USD per request under the dated assumptions in this file**. Two kinds of
+# line appear below and are labeled:
+#   * "list price"  - a vendor's published price on the stated date. The three
+#     that drive the results (Bedrock token prices, Agentforce per-conversation
+#     and per-action prices) were checked on 2026-11-27 against Salesforce's
+#     announcement of 2025-05-15 and AWS's published prices; the dates given
+#     are the dates the prices applied.
+#   * "assumption"  - no public per-call price exists; the value is a modeling
+#     assumption, small beside the model-step price, kept so that every
+#     platform call is billed something.
+# The manuscript compares cost WITHIN a platform only and reports it as a
+# multiple of each platform's leanest pattern (Section VI-D), because the two
+# platforms bill on different bases. Absolute values are not vendor quotes.
 #
-# OUT-OF-SCOPE OPERATIONAL COST (task 105): the human reviewer's time in
-# P6 Human-in-the-Loop is NOT billed as platform cost anywhere in this
-# model. The paper treats human decision time as a latency consequence of
-# the pattern, not a platform charge; reviewer labor is an operational
-# cost outside the platform-billing scope of Table 3/4. [HUMAN: confirm
-# the paper keeps human time out of the cost column.]
+# OUT OF SCOPE: the human reviewer's time in P6 Human-in-the-Loop is not
+# billed as platform cost anywhere in this model. The paper treats human
+# decision time as a latency consequence of the pattern, not a platform charge.
 
 bedrock:
   # Anthropic Claude 3.5 Sonnet on Amazon Bedrock, on-demand, us-east-1.
-  # Source: https://aws.amazon.com/bedrock/pricing/ (public pricing page), as of 2025-06.
-  # PLACEHOLDER values [HUMAN: verify against the current Bedrock pricing page].
-  price_per_1k_tokens_in: 0.003    # USD / 1K input tokens  [HUMAN: verify]
-  price_per_1k_tokens_out: 0.015   # USD / 1K output tokens [HUMAN: verify]
+  # List price, USD 3 / 15 per million input / output tokens, as of 2025-06.
+  # Source: https://aws.amazon.com/bedrock/pricing/ (the model has since moved to extended-access pricing).
+  price_per_1k_tokens_in: 0.003    # USD / 1K input tokens  (list price, 2025-06)
+  price_per_1k_tokens_out: 0.015   # USD / 1K output tokens (list price, 2025-06)
   service_calls:
-    # AgentCore service prices are PLACEHOLDERS modeled on AWS serverless norms
-    # (e.g., Lambda/API Gateway request pricing scales). No authoritative public
-    # per-call AgentCore price was assumed. [HUMAN: verify all four]
-    gateway: 0.0000035        # USD / gateway tool-route call  PLACEHOLDER [HUMAN: verify]
-    tool: 0.0000020           # USD / tool execution           PLACEHOLDER [HUMAN: verify]
-    memory: 0.0000005         # USD / memory get/put           PLACEHOLDER [HUMAN: verify]
-    identity: 0.0000005       # USD / identity check           PLACEHOLDER [HUMAN: verify]
-    observability: 0.0000002  # USD / telemetry event          PLACEHOLDER [HUMAN: verify]
-    guardrails: 0.00075       # USD / guardrail text-unit scan PLACEHOLDER modeled on
-                              # Bedrock Guardrails per-1K-text-unit pricing [HUMAN: verify]
-    event_bus: 0.0000010      # USD / event publish (EventBridge-like) PLACEHOLDER [HUMAN: verify]
+    # Assumptions: per-call service prices on the scale of AWS serverless request
+    # pricing (Lambda, API Gateway). They are not AgentCore list prices.
+    gateway: 0.0000035        # USD / gateway tool-route call  (assumption)
+    tool: 0.0000020           # USD / tool execution  (assumption)
+    memory: 0.0000005         # USD / memory get/put  (assumption)
+    identity: 0.0000005       # USD / identity check  (assumption)
+    observability: 0.0000002  # USD / telemetry event  (assumption)
+    guardrails: 0.00075       # USD / guardrail text-unit scan assumption, on the scale of
+                              # Bedrock Guardrails per-1K-text-unit pricing
+    event_bus: 0.0000010      # USD / event publish (EventBridge-like)  (assumption)
 
 agentforce:
   # --- Pricing decomposition (task 105) ------------------------------------
   # Salesforce Agentforce billing has two public reference points:
-  #   (a) "$2 per conversation" list pricing (Salesforce press release,
+  #   (a) "$2 per conversation" list pricing (Salesforce announcement,
   #       2024-09, https://www.salesforce.com/news/) — conversation-level.
   #   (b) "Flex Credits" consumption pricing, announced 2025-05
   #       (Salesforce Agentforce Flex pricing announcement;
   #       https://www.salesforce.com/agentforce/pricing/): list price
   #       USD 0.10 per ACTION an agent executes, where Flow/Apex/prompt
-  #       actions each consume credits. [HUMAN: verify both sources +
-  #       current per-action list price]
+  #       actions each consume credits (20 Flex Credits per action; USD 500
+  #       per 100,000 credits; press release of 2025-05-15).
   # DECOMPOSITION DECISION (documented here per task 105): the rig bills
   # Agentforce at the ACTION level under the Flex-Credit model (b),
   # because the rig's unit of work is the individual platform call. A
@@ -53,27 +57,27 @@ agentforce:
   # ($2.00 / 4 = $0.50 per invocation). EVERY executed action — including
   # Agent Script actions that run WITHOUT a model call — consumes one
   # Flex action credit ($0.10): Agent Script paths are conversation/credit
-  # billed and can never produce a zero-billed request. [HUMAN: verify the
-  # decomposition; alternatives are pure per-conversation or pure
-  # per-credit billing.]
-  price_per_conversation: 2.00     # USD list price, Salesforce announcement 2024-09 [HUMAN: verify]
-  assumed_invocations_per_conversation: 4   # modeling assumption [HUMAN: verify]
+  # billed and can never produce a zero-billed request. The decomposition is
+  # an assumption; the alternatives are pure per-conversation or pure
+  # per-credit billing.
+  price_per_conversation: 2.00     # USD list price, Salesforce announcement 2024-09
+  assumed_invocations_per_conversation: 4   # assumption
   # Derived per-invocation flat price (price_per_conversation / assumed invocations).
   # Agentforce does not bill by token publicly; token prices set to 0 and the
-  # flat per-invocation charge carries the model-step cost. [HUMAN: verify]
-  price_per_1k_tokens_in: 0.0      # USD; not token-billed publicly [HUMAN: verify]
-  price_per_1k_tokens_out: 0.0     # USD; not token-billed publicly [HUMAN: verify]
-  price_per_invocation_flat: 0.50  # USD = 2.00 / 4, as of 2024-09 list price [HUMAN: verify]
+  # flat per-invocation charge carries the model-step cost.
+  price_per_1k_tokens_in: 0.0      # USD; not token-billed publicly
+  price_per_1k_tokens_out: 0.0     # USD; not token-billed publicly
+  price_per_invocation_flat: 0.50  # USD = 2.00 / 4 (derived from the 2024-09 list price and the assumption above)
   service_calls:
     # Flex-Credit action billing (task 105): one credit per executed action,
     # USD 0.10 list, as of the 2025-05 Flex pricing announcement. This is
     # what an Agent Script step consumes even when it makes no LLM call —
-    # the path is never zero-billed. [HUMAN: verify current credit price]
-    action: 0.10             # USD / invoked action (Flow/Apex/prompt), Flex Credit list price, as of 2025-05 [HUMAN: verify]
+    # the path is never zero-billed.
+    action: 0.10             # USD / invoked action (Flow/Apex/prompt), Flex Credit list price, as of 2025-05
     # Remaining Salesforce platform operations are bundled in org licensing;
-    # marginal per-call prices are PLACEHOLDERS for relative comparison only,
-    # modeled on platform-event/API allowances. [HUMAN: verify all four]
-    event_bus: 0.0000010     # USD / platform event publish      PLACEHOLDER [HUMAN: verify]
-    memory: 0.0000005        # USD / session-context store op    PLACEHOLDER [HUMAN: verify]
-    omni_channel: 0.0000020  # USD / Omni-Channel routing op     PLACEHOLDER [HUMAN: verify]
-    guardrails: 0.0000010    # USD / trust-layer scan            PLACEHOLDER [HUMAN: verify]
+    # marginal per-call prices are assumptions for relative comparison only,
+    # modeled on platform-event and API allowances.
+    event_bus: 0.0000010     # USD / platform event publish  (assumption)
+    memory: 0.0000005        # USD / session-context store op  (assumption)
+    omni_channel: 0.0000020  # USD / Omni-Channel routing op  (assumption)
+    guardrails: 0.0000010    # USD / trust-layer scan  (assumption)

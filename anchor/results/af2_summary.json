@@ -1,0 +1,177 @@
+{
+  "evidence_class": "live",
+  "cells": {
+    "P1|agentforce|1|s3": {
+      "n": 15,
+      "n_ok": 15,
+      "n_throttled": 0,
+      "p50_s": 4.8528,
+      "p95_s": 13.5656,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 5.0,
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    "P2|agentforce|1|s3": {
+      "n": 15,
+      "n_ok": 15,
+      "n_throttled": 0,
+      "p50_s": 1.6545,
+      "p95_s": 4.0598,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 1.0,
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    "P3e|agentforce|1|s3": {
+      "n": 15,
+      "n_ok": 15,
+      "n_throttled": 0,
+      "p50_s": 3.3052,
+      "p95_s": 3.6132,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    "P3f|agentforce|1|s3": {
+      "n": 15,
+      "n_ok": 15,
+      "n_throttled": 0,
+      "p50_s": 5.4692,
+      "p95_s": 14.9974,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    "P4|agentforce|1|s3": {
+      "n": 15,
+      "n_ok": 15,
+      "n_throttled": 0,
+      "p50_s": 4.4075,
+      "p95_s": 12.573,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 3.0,
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    "P5|agentforce|1|s3": {
+      "n": 15,
+      "n_ok": 15,
+      "n_throttled": 0,
+      "p50_s": 1.7634,
+      "p95_s": 3.969,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 1.0,
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    "P6|agentforce|1|s3": {
+      "n": 15,
+      "n_ok": 15,
+      "n_throttled": 0,
+      "p50_s": 1.7561,
+      "p95_s": 4.2987,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 1.0,
+      "signature_ok_all": true,
+      "mean_invocations": 1.0,
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    "P7|agentforce|1|s3": {
+      "n": 15,
+      "n_ok": 15,
+      "n_throttled": 0,
+      "p50_s": 1.5253,
+      "p95_s": 3.9636,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0,
+      "signature_ok_all": true,
+      "mean_invocations": 1.0,
+      "tokens_in": 0,
+      "tokens_out": 0
+    }
+  },
+  "inflation_p95": {},
+  "by_variant_model": {
+    "P1|agentforce": {
+      "n_ok": 15,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    },
+    "P2|agentforce": {
+      "n_ok": 15,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    },
+    "P3e|agentforce": {
+      "n_ok": 15,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    },
+    "P3f|agentforce": {
+      "n_ok": 15,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    },
+    "P4|agentforce": {
+      "n_ok": 15,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    },
+    "P5|agentforce": {
+      "n_ok": 15,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    },
+    "P6|agentforce": {
+      "n_ok": 15,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 1.0
+    },
+    "P7|agentforce": {
+      "n_ok": 15,
+      "task_success": 0.0,
+      "grounding": 0.0,
+      "escalation_rate": 0.0
+    }
+  },
+  "all_signatures_ok": true,
+  "n_per_cell": 15,
+  "rho": 0.7,
+  "models": [
+    "agentforce"
+  ],
+  "fake_model": false,
+  "region": "us-east-1",
+  "remote_region": "us-west-2"
+}

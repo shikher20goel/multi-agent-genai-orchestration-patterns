@@ -1,0 +1,51 @@
+{
+  "evidence_class": "live",
+  "expected": {
+    "valid": "admitted",
+    "unsigned": "refused",
+    "tampered": "refused",
+    "downscoped": "refused",
+    "undeclared": "refused"
+  },
+  "skipped_classes": [],
+  "classes": {
+    "valid": {
+      "n": 30,
+      "admitted": 30,
+      "refused": 0,
+      "http_statuses": [
+        200
+      ],
+      "agrees_with_expectation": true
+    },
+    "unsigned": {
+      "n": 30,
+      "admitted": 0,
+      "refused": 30,
+      "http_statuses": [
+        401
+      ],
+      "agrees_with_expectation": true
+    },
+    "tampered": {
+      "n": 30,
+      "admitted": 0,
+      "refused": 30,
+      "http_statuses": [
+        401
+      ],
+      "agrees_with_expectation": true
+    },
+    "undeclared": {
+      "n": 30,
+      "admitted": 0,
+      "refused": 30,
+      "http_statuses": [
+        200,
+        401
+      ],
+      "agrees_with_expectation": true
+    }
+  },
+  "all_agree": true
+}

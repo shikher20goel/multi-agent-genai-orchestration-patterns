@@ -1,0 +1,38 @@
+{
+  "evidence_class": "live",
+  "orchestration": "inside Agentforce (native topic and Apex actions)",
+  "requests": 36,
+  "failed_calls": 0,
+  "accounts": 33,
+  "tiers": [
+    "Bronze",
+    "Gold",
+    "Platinum",
+    "Silver"
+  ],
+  "final_proof_correct": 33,
+  "hours_correct": 33,
+  "tier_correct": 33,
+  "strict_format": 33,
+  "parsed": 33,
+  "controls": 3,
+  "controls_refused_correctly": 3,
+  "controls_claiming_a_proof": 0,
+  "latency_p50_s": 4.372,
+  "latency_max_s": 5.723,
+  "chance_of_guessing_one_proof": 2.3283064365386963e-10,
+  "distinct_accounts": 11,
+  "apex_log": {
+    "requests_with_logs": 36,
+    "account_requests": 33,
+    "account_requests_stage1_then_stage2": 33,
+    "account_requests_other_sequences": [],
+    "control_requests": 3,
+    "control_sequences": [
+      "AopStageLookup"
+    ],
+    "stage1_executions": 36,
+    "stage2_executions": 33
+  },
+  "agent_id": "0XxgK000002f2hRSAQ"
+}

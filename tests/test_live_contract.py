@@ -59,9 +59,13 @@ def test_mock_guardrails_exposes_apply() -> None:
 def test_existing_live_bedrock_client_matches_the_mock() -> None:
     """LiveBedrockAgentRuntime already backs the P1/P2 live runs."""
     import sys
+
+    import pytest
+    pytest.importorskip("bedrock_agentcore",
+                        reason="vendor SDK is installed only in the deployed agent image")
     sys.path.insert(0, str(REPO))
-    from anchor.agentcore.agent_released.agent_app import LiveBedrockAgentRuntime
     from agentorch.clients.bedrock import MockBedrockAgentRuntime
+    from anchor.agentcore.agent_released.agent_app import LiveBedrockAgentRuntime
     assert_signature_compatible(MockBedrockAgentRuntime,
                                 LiveBedrockAgentRuntime, "invoke_agent")
 
@@ -132,9 +136,8 @@ def test_every_seam_method_is_signature_compatible() -> None:
     """Cover every method in the fixture, not just the interesting ones."""
     import sys
     sys.path.insert(0, str(REPO))
-    from anchor.agentcore.live_clients import (LiveAgentCore, LiveGuardrails,
-                                               LiveBedrockAgentRuntime)
     from agentorch.clients.bedrock import MockBedrockAgentRuntime
+    from anchor.agentcore.live_clients import LiveAgentCore, LiveBedrockAgentRuntime, LiveGuardrails
     mocks = {"bedrock": MockBedrockAgentRuntime, "agentcore": MockAgentCore,
              "guardrails": MockGuardrails}
     lives = {"bedrock": LiveBedrockAgentRuntime, "agentcore": LiveAgentCore,
@@ -171,6 +174,7 @@ def test_memory_get_returns_none_for_a_missing_key() -> None:
 
 def test_guardrails_rejects_an_invalid_mode() -> None:
     import sys
+
     import pytest
     sys.path.insert(0, str(REPO))
     from anchor.agentcore.live_clients import LiveGuardrails

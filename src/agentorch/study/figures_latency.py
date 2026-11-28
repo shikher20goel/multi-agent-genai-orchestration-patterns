@@ -103,8 +103,10 @@ def make_p99_ci(base: pd.DataFrame, out_path: Path, cfg) -> None:
         ax.set_xticks(range(len(PATTERN_ORDER)))
         ax.set_xticklabels(PATTERN_ORDER)
         ax.set_xlabel("pattern")
-        ax.grid(True, axis="y", alpha=0.25, linewidth=0.4)
-    axes[0].set_ylabel("p99 latency (ms), 95% BCa CI")
+        # log axis: the human step of P6 is an order of magnitude above the rest
+        ax.set_yscale("log")
+        ax.grid(True, axis="y", which="both", alpha=0.25, linewidth=0.4)
+    axes[0].set_ylabel("p99 latency (ms), 95% resampling interval\n(seeded draws of the simulation)")
     fig.legend(loc="upper center", ncol=2, frameon=False,
                bbox_to_anchor=(0.5, 1.08))
     fig.tight_layout()

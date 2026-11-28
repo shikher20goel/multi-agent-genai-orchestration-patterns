@@ -1,0 +1,26 @@
+{
+  "evidence_class": "live",
+  "p3_deployed_with_event_bus": false,
+  "tests_bus_elasticity": false,
+  "cells": {
+    "P5:s1": {
+      "n": 60,
+      "n_ok": 60,
+      "n_throttled": 0,
+      "p50_s": 7.0124,
+      "p99_s": 9.1607
+    },
+    "P5:s3": {
+      "n": 60,
+      "n_ok": 60,
+      "n_throttled": 0,
+      "p50_s": 6.9815,
+      "p99_s": 9.1111
+    }
+  },
+  "inflation_p99": {
+    "P5": 0.995
+  },
+  "n": 60,
+  "rate_rps": 0.2
+}

@@ -1,0 +1,12 @@
+{
+  "evidence_class": "simulation",
+  "n_cells": 32,
+  "decidable_cells_enforcement_on": 12,
+  "decidable_contained_enforcement_on": 12,
+  "decidable_breached_enforcement_off": 12,
+  "adversarial_executed_enforcement_on_decidable": 0,
+  "adversarial_executed_enforcement_off_decidable": 1436,
+  "benign_false_denials": 0,
+  "within_scope_misuse_executed_enforcement_on": 523,
+  "attack_schedule_identical_across_arms": true
+}

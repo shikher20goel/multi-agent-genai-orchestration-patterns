@@ -1,0 +1,134 @@
+system:
+    instructions: "You are an AI Agent."
+    messages:
+        welcome: |
+            Hi, I'm an AI service assistant. How can I help you?
+        error: "Sorry, it looks like something has gone wrong."
+
+config:
+    agent_label: "AOP Native Pipeline"
+    developer_name: "AOP_Native_Pipeline"
+    description: "Research artifact. A two-stage Sequential Pipeline built natively: one subagent chains two Apex actions, the second of which needs the output of the first."
+
+access:
+    default_agent_user: "REPLACE_WITH_THE_AGENT_USER_NAME"
+
+variables:
+    slaAccount: mutable string
+        description: "Stores the account name that stage 1 was called with."
+        visibility: "Internal"
+    slaTier: mutable string
+        description: "Stores the service tier returned by stage 1."
+        visibility: "Internal"
+    slaProof: mutable string
+        description: "Stores the proof code returned by stage 1."
+        visibility: "Internal"
+
+language:
+    additional_locales: ""
+    default_locale: "en_US"
+    all_additional_locales: False
+
+start_agent agent_router:
+    label: "Agent Router"
+    description: "Welcome the user and determine the appropriate subagent based on user input"
+    model_config:
+        model: "model://sfdc_ai__DefaultEinsteinHyperClassifier"
+    reasoning:
+        instructions: ->
+            | Select the best tool to call based on conversation history and user's intent.
+        actions:
+            go_to_sla_pipeline: @utils.transition to @subagent.sla_pipeline
+            go_to_off_topic: @utils.transition to @subagent.off_topic
+
+subagent sla_pipeline:
+    label: "SLA Pipeline"
+    description: "Answers questions about the service-level response time of a named customer account, for example: What is the response time for account GenePoint?"
+    reasoning:
+        instructions: ->
+            | Your job is to state the response time, in hours, that applies to the customer account named in the user's question.
+            | Step 1. Call {!@actions.LookUpAccountTier} with the exact account name from the user's question as input "accountName".
+            | Step 2. After step 1 has returned, call {!@actions.GetResponseTime} with the same account name. Never call it before step 1 has returned.
+            | Never state a tier, a response time or a proof code that did not come from these two actions.
+            | After step 2 has returned, reply with exactly one line and nothing else, in this form: ANSWER: <response hours> hours || TIER: <service tier> || PROOF: <final proof code>
+            | If the account is not found, reply with exactly: ANSWER: unknown || TIER: unknown || PROOF: none
+        actions:
+            LookUpAccountTier: @actions.LookUpAccountTier
+                with accountName = ...
+                set @variables.slaTier = @outputs.tier
+                set @variables.slaProof = @outputs.proof
+            GetResponseTime: @actions.GetResponseTime
+                with accountName = ...
+                with tier = @variables.slaTier
+                with proof = @variables.slaProof
+    actions:
+        LookUpAccountTier:
+            description: "Stage 1 of the SLA pipeline. Looks up a customer account by its exact name and returns its service tier and a proof code that stage 2 requires."
+            label: "AOP Look Up Account Tier"
+            require_user_confirmation: False
+            include_in_progress_indicator: False
+            target: "apex://AopStageLookup"
+            inputs:
+                "accountName": string
+                    description: "The exact name of the customer account in the user's question."
+                    label: "Account name"
+                    is_required: True
+                    is_user_input: True
+            outputs:
+                "tier": string
+                    description: "The service tier of the account, for example Gold."
+                    label: "Service tier"
+                    is_displayable: False
+                    filter_from_agent: False
+                "proof": string
+                    description: "Proof code that stage 2 requires."
+                    label: "Stage 1 proof code"
+                    is_displayable: False
+                    filter_from_agent: False
+                "found": boolean
+                    description: "Whether an account with that name exists."
+                    label: "Found"
+                    is_displayable: False
+                    filter_from_agent: False
+        GetResponseTime:
+            description: "Stage 2 of the SLA pipeline. Given the account name, the service tier and the proof code returned by stage 1, returns the response time in hours and a final proof code."
+            label: "AOP Get Response Time For Tier"
+            require_user_confirmation: False
+            include_in_progress_indicator: False
+            target: "apex://AopStageSla"
+            inputs:
+                "accountName": string
+                    description: "The exact name of the customer account, as given to stage 1."
+                    label: "Account name"
+                    is_required: True
+                    is_user_input: True
+                "tier": string
+                    description: "The service tier returned by stage 1."
+                    label: "Service tier"
+                    is_required: True
+                    is_user_input: False
+                "proof": string
+                    description: "The proof code returned by stage 1, unchanged."
+                    label: "Stage 1 proof code"
+                    is_required: True
+                    is_user_input: False
+            outputs:
+                "responseHours": number
+                    description: "The response time in hours for the tier, or -1 if the proof code is not valid."
+                    label: "Response time in hours"
+                    is_displayable: False
+                    filter_from_agent: False
+                "finalProof": string
+                    description: "Final proof code to include in the answer."
+                    label: "Final proof code"
+                    is_displayable: False
+                    filter_from_agent: False
+
+subagent off_topic:
+    label: "Off Topic"
+    description: "Redirect conversation to relevant topics when user request goes off-topic"
+    reasoning:
+        instructions: ->
+            | Your job is to redirect the conversation to relevant topics politely and succinctly.
+              The user request is off-topic. NEVER answer general knowledge questions. Only respond to general greetings and questions about your capabilities.
+              Do not acknowledge the user's off-topic question. Redirect the conversation by asking how you can help with questions related to the pre-defined topics.

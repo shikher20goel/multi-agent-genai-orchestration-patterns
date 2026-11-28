@@ -1,0 +1,16 @@
+plan sha256 1c083460e64bd65d0ec87377218225978346c97c95c29a4bcea0a00e38fb1e1c
+P1 s1: 90/90 ok
+P1 s3: 90/90 ok
+P2 s1: 90/90 ok
+P2 s3: 90/90 ok
+P3 s1: 90/90 ok
+P3 s3: 90/90 ok
+P4 s1: 90/90 ok
+P4 s3: 90/90 ok
+P5 s1: 90/90 ok
+P5 s3: 90/90 ok
+P6 s1: 90/90 ok
+P6 s3: 90/90 ok
+P7 s1: 90/90 ok
+P7 s3: 90/90 ok
+OPENLOOP-DONE

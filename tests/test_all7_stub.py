@@ -22,7 +22,6 @@ sys.path.insert(0, str(REPO))
 
 from agentorch.clients.context import CallContext          # noqa: E402
 from agentorch.config import load_config                   # noqa: E402
-from agentorch.domain import WorkItem                      # noqa: E402
 from agentorch.patterns.p1_supervisor import SupervisorPattern      # noqa: E402
 from agentorch.patterns.p2_pipeline import PipelinePattern          # noqa: E402
 from agentorch.patterns.p3_choreography import ChoreographyPattern  # noqa: E402
@@ -32,7 +31,7 @@ from agentorch.patterns.p6_hitl import HitlPattern                  # noqa: E402
 from agentorch.patterns.p7_bridge import BridgePattern              # noqa: E402
 from agentorch.scenarios.s1_rag_qa import generate_s1        # noqa: E402
 from agentorch.telemetry import TelemetrySink                # noqa: E402
-from agentorch.types import Platform, ScenarioId             # noqa: E402
+from agentorch.types import Platform                         # noqa: E402
 
 from anchor.agentcore.live_clients import (LiveAgentCore,   # noqa: E402
                                            LiveGuardrails,

@@ -1,0 +1,32 @@
+{
+  "required": [
+    "accountName",
+    "tier",
+    "proof"
+  ],
+  "unevaluatedProperties": false,
+  "properties": {
+    "accountName": {
+      "title": "Account name",
+      "description": "The exact name of the customer account, as given to stage 1.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "tier": {
+      "title": "Service tier",
+      "description": "The service tier returned by stage 1.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    },
+    "proof": {
+      "title": "Stage 1 proof code",
+      "description": "The proof code returned by stage 1, unchanged.",
+      "lightning:type": "lightning__textType",
+      "lightning:isPII": false,
+      "copilotAction:isUserInput": false
+    }
+  },
+  "lightning:type": "lightning__objectType"
+}

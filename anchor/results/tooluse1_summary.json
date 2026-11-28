@@ -1,0 +1,35 @@
+{
+  "evidence_class": "live",
+  "groups": {
+    "us.amazon.nova-lite-v1:0": {
+      "n": 40,
+      "n_completed": 40,
+      "tool_calls": 50,
+      "erroneous_calls": 0,
+      "tool_use_error_rate": 0.0,
+      "unknown_tool": 0,
+      "bad_arguments": 0,
+      "wrong_entity": 0,
+      "bad_expression": 0,
+      "repeated": 0,
+      "requests_with_no_tool_call": 0,
+      "answer_correct": 1.0,
+      "mean_turns": 2.25
+    },
+    "us.amazon.nova-micro-v1:0": {
+      "n": 40,
+      "n_completed": 40,
+      "tool_calls": 50,
+      "erroneous_calls": 0,
+      "tool_use_error_rate": 0.0,
+      "unknown_tool": 0,
+      "bad_arguments": 0,
+      "wrong_entity": 0,
+      "bad_expression": 0,
+      "repeated": 0,
+      "requests_with_no_tool_call": 0,
+      "answer_correct": 1.0,
+      "mean_turns": 2.25
+    }
+  }
+}

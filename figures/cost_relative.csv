@@ -1,0 +1,15 @@
+platform,pattern,mean_cost_units,relative_cost
+agentforce,P1,3.648400,4.563162
+agentforce,P2,1.825600,2.283332
+agentforce,P3,1.798803,2.249816
+agentforce,P4,1.940202,2.426667
+agentforce,P5,0.900600,1.126407
+agentforce,P6,0.800800,1.001585
+agentforce,P7,0.799533,1.000000
+bedrock,P1,0.047812,2.879563
+bedrock,P2,0.016864,1.015673
+bedrock,P3,0.027781,1.673173
+bedrock,P4,0.024630,1.483388
+bedrock,P5,0.016836,1.013963
+bedrock,P6,0.017443,1.050544
+bedrock,P7,0.016604,1.000000

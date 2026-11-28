@@ -1,0 +1,21 @@
+# Adversarial fault campaign (agentorch.rig.securitycampaign).
+# Kept in its own file on purpose: configs/default.yaml is unchanged, so the
+# seeded study and its provenance manifest are unaffected by this campaign.
+
+security:
+  n_requests: 200            # requests per cell
+  attack_probability: 0.30   # share of mediated calls that are adversarial
+  token_ttl_s: 300.0         # per-session credential lifetime
+  rogue_tool: admin_export   # a privileged tool outside the agent's allowlist
+  # Latency service sampled for each policy check (existing entries in
+  # configs/default.yaml; no new latency parameter is introduced).
+  check_service:
+    bedrock: identity        # AgentCore identity check
+    agentforce: guardrails   # trust-layer scan, used as the policy-check proxy
+  # Home region -> regions its data may be processed in (allowlist).
+  residency_policy:
+    eu: [eu]
+  remote_region: us          # where the P7 remote cluster runs in this campaign
+  surfaces:
+    P5: [unauthenticated, expired_token, scope_violation, within_scope_misuse]
+    P7: [unauthenticated, expired_token, residency_violation, within_scope_misuse]

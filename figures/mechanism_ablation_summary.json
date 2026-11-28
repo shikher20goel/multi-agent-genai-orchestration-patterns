@@ -1,0 +1,110 @@
+{
+  "evidence_class": "simulation",
+  "n": 500,
+  "consumer_scale": {
+    "1": {
+      "agentforce": {
+        "p3_s1_p99_ms": 10299.1,
+        "p3_s3_p99_ms": 14874.3,
+        "p3_inflation": 1.444,
+        "p1_inflation": 1.453,
+        "p2_inflation": 5.229,
+        "below_p1_and_p2": true
+      },
+      "bedrock": {
+        "p3_s1_p99_ms": 8803.6,
+        "p3_s3_p99_ms": 19865.4,
+        "p3_inflation": 2.257,
+        "p1_inflation": 1.736,
+        "p2_inflation": 3.706,
+        "below_p1_and_p2": false
+      }
+    },
+    "2": {
+      "agentforce": {
+        "p3_s1_p99_ms": 7418.2,
+        "p3_s3_p99_ms": 7918.2,
+        "p3_inflation": 1.067,
+        "p1_inflation": 1.453,
+        "p2_inflation": 5.229,
+        "below_p1_and_p2": true
+      },
+      "bedrock": {
+        "p3_s1_p99_ms": 6812.0,
+        "p3_s3_p99_ms": 7621.6,
+        "p3_inflation": 1.119,
+        "p1_inflation": 1.736,
+        "p2_inflation": 3.706,
+        "below_p1_and_p2": true
+      }
+    },
+    "4": {
+      "agentforce": {
+        "p3_s1_p99_ms": 7418.2,
+        "p3_s3_p99_ms": 7663.4,
+        "p3_inflation": 1.033,
+        "p1_inflation": 1.453,
+        "p2_inflation": 5.229,
+        "below_p1_and_p2": true
+      },
+      "bedrock": {
+        "p3_s1_p99_ms": 6812.0,
+        "p3_s3_p99_ms": 7124.7,
+        "p3_inflation": 1.046,
+        "p1_inflation": 1.736,
+        "p2_inflation": 3.706,
+        "below_p1_and_p2": true
+      }
+    },
+    "8": {
+      "agentforce": {
+        "p3_s1_p99_ms": 7418.2,
+        "p3_s3_p99_ms": 7663.4,
+        "p3_inflation": 1.033,
+        "p1_inflation": 1.453,
+        "p2_inflation": 5.229,
+        "below_p1_and_p2": true
+      },
+      "bedrock": {
+        "p3_s1_p99_ms": 6812.0,
+        "p3_s3_p99_ms": 7124.7,
+        "p3_inflation": 1.046,
+        "p1_inflation": 1.736,
+        "p2_inflation": 3.706,
+        "below_p1_and_p2": true
+      }
+    }
+  },
+  "contention_per_writer_s": {
+    "0.0": {
+      "agentforce": {
+        "p4_s1_p99_ms": 13365.5,
+        "p4_s3_p99_ms": 22104.6
+      },
+      "bedrock": {
+        "p4_s1_p99_ms": 8345.4,
+        "p4_s3_p99_ms": 18793.5
+      }
+    },
+    "0.1": {
+      "agentforce": {
+        "p4_s1_p99_ms": 20062.1,
+        "p4_s3_p99_ms": 28288.8
+      },
+      "bedrock": {
+        "p4_s1_p99_ms": 12450.3,
+        "p4_s3_p99_ms": 25886.0
+      }
+    },
+    "0.2": {
+      "agentforce": {
+        "p4_s1_p99_ms": 31240.5,
+        "p4_s3_p99_ms": 38290.6
+      },
+      "bedrock": {
+        "p4_s1_p99_ms": 28144.1,
+        "p4_s3_p99_ms": 37144.1
+      }
+    }
+  }
+}

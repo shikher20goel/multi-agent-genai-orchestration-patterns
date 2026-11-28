@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "1c083460e64bd65d0ec87377218225978346c97c95c29a4bcea0a00e38fb1e1c",
+  "n": 90,
+  "rates_rps": {
+    "P1": 0.15,
+    "P2": 0.75,
+    "P3": 0.25,
+    "P4": 0.25,
+    "P5": 0.75,
+    "P6": 0.75,
+    "P7": 0.75
+  },
+  "started_unix": 1795832964.755809,
+  "model_id": "us.amazon.nova-micro-v1:0",
+  "region": "us-east-1"
+}

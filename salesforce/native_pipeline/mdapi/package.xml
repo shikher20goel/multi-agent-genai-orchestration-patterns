@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types><members>AOP_Native_Pipeline</members><name>GenAiPlannerBundle</name></types>
+    <types><members>AOP_Native_Pipeline</members><name>Bot</name></types>
+    <version>65.0</version>
+</Package>

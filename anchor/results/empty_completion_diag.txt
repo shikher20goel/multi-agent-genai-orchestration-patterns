@@ -1,0 +1,12 @@
+# stdout of anchor/factorial/diagnose_empty_completion.py, 21 Nov 2026, us-east-1,
+# us.amazon.nova-lite-v1:0, task T025, the choreography's three chained calls.
+# Columns: (stop reason, content blocks, characters of text, output tokens).
+trial 0 stage0 ('end_turn', 1, 242, 64)
+trial 0 stage1 ('end_turn', 1, 53, 23)
+trial 0 stage2 ('end_turn', 0, 0, 1)
+trial 1 stage0 ('end_turn', 1, 244, 63)
+trial 1 stage1 ('end_turn', 1, 53, 23)
+trial 1 stage2 ('end_turn', 0, 0, 1)
+trial 2 stage0 ('end_turn', 1, 244, 63)
+trial 2 stage1 ('end_turn', 1, 53, 23)
+trial 2 stage2 ('end_turn', 0, 0, 1)
