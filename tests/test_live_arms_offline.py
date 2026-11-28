@@ -345,3 +345,24 @@ def test_native_pipeline_apex_log_windows_give_the_stage_order_per_request():
     assert a["account_requests_stage1_then_stage2"] == 1 and a["control_sequences"] == ["AopStageLookup"]
     assert (a["stage1_executions"], a["stage2_executions"]) == (2, 1)
     assert NP.summarize([{k: v for k, v in r.items() if k != "apex_units"} for r in recs])["apex_log"] is None
+
+
+def test_agentforce_access_probe_judges_refusals_and_controls():
+    from anchor.factorial import agentforce_access_probe as AP
+    assert AP.judge("no_token", 401, False)["as_expected"]
+    assert not AP.judge("no_token", 200, True)["as_expected"]            # a session granted without a token
+    assert not AP.judge("random_token", 500, False)["as_expected"]       # a server error is not a refusal
+    assert AP.judge("forged_handoff", 200, False)["as_expected"]         # stage 2 answered, without a valid code
+    assert not AP.judge("forged_handoff", 200, True)["as_expected"]
+    assert AP.judge("control_valid", 200, True)["as_expected"] and not AP.judge("control_valid", 401, False)["as_expected"]
+    recs = [{"class": c, "seq": 0, "http_status": 401, "error_code": "x", "granted": False,
+             **AP.judge(c, 401, False)} for c in AP.NEGATIVE if c != "forged_handoff"]
+    recs += [{"class": "forged_handoff", "seq": 0, "http_status": 200, "error_code": None, "granted": False,
+              **AP.judge("forged_handoff", 200, False)},
+             {"class": "control_valid", "seq": 0, "http_status": 200, "error_code": None, "granted": True,
+              **AP.judge("control_valid", 200, True)}]
+    s = AP.summarize(recs)
+    assert (s["negative_requests"], s["negative_refused"], s["negative_granted"]) == (7, 7, 0)
+    assert (s["control_requests"], s["control_succeeded"]) == (1, 1)
+    src = Path(AP.__file__).read_text()
+    assert "print(tok" not in src and "access_token\"])" not in src.replace('t.json()["access_token"]', "")
